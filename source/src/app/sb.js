@@ -33,6 +33,14 @@
   }
   var CONTACT_MSG = 'مش مسموح تكتب رقم موبايل أو إيميل أو لينك في التعليقات.';
   var CONTACT_NAME_MSG = 'مش مسموح تحط رقم موبايل أو إيميل أو لينك في الاسم.';
+  /* توحيد المدخلات: كيبورد الموبايل ساعات بيضيف مسافة أو علامات اتجاه مخفية، والأرقام العربي ممكن تدخل مكان الإنجليزي. */
+  function cleanEmail(v) { return normalizeDigits(String(v == null ? '' : v)).replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '').trim().toLowerCase(); }
+  function cleanPassword(v) { return normalizeDigits(String(v == null ? '' : v)).replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '').trim(); }
+  function passwordCandidates(raw) {
+    var r = String(raw == null ? '' : raw);
+    var list = [cleanPassword(r), r, r.trim(), normalizeDigits(r)];
+    return list.filter(function (x, i) { return x && list.indexOf(x) === i; });
+  }
   function isEmail(v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v || '').trim()); }
 
   /* كود تفعيل مقروء: حروف وأرقام كبيرة من غير الملتبس (O/0/I/1) */
@@ -238,16 +246,22 @@
     auth: {
       current() { return S.profile; },
       async signIn(identifier, password) {
-        var id = String(identifier || '').trim();
+        var id = cleanEmail(identifier);
         if (!isEmail(id)) throw fail('PHONE_LOGIN', 'الدخول بالموبايل لسه مش متفعّل. ادخل بالإيميل.');
-        var d = await authPost('token?grant_type=password', { email: id, password: password });
+        var d = null, lastErr = null, cands = passwordCandidates(password);
+        for (var i = 0; i < cands.length && !d; i++) {
+          try { d = await authPost('token?grant_type=password', { email: id, password: cands[i] }); }
+          catch (e) { lastErr = e; if (!e || e.code !== 'BAD_CREDENTIALS') throw e; }
+        }
+        if (!d) throw lastErr;
         setSession(d);
         var p = await loadProfile();
         if (p.status !== 'active') { clearSession(); throw fail('BLOCKED', 'الحساب موقوف. كلّم الإدارة.'); }
         return p;
       },
       async signUp(o) {
-        var id = String(o.identifier || '').trim();
+        var id = cleanEmail(o.identifier);
+        o = Object.assign({}, o, { password: cleanPassword(o.password) });
         if (!o.name || !id || !o.password) throw fail('MISSING', 'كل الحقول مطلوبة.');
         if (o.password.length < 6) throw fail('WEAK', 'الباسورد لازم 6 حروف على الأقل.');
         if (!isEmail(id)) throw fail('PHONE_SIGNUP', 'التسجيل بالموبايل لسه مش متفعّل. سجّل بالإيميل.');

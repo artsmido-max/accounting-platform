@@ -423,13 +423,13 @@
         ${su ? `
         <form data-form="signup">
           <div class="field"><label>الاسم</label><input name="name" placeholder="مثال: سارة محمد" required></div>
-          <div class="field"><label>الإيميل أو رقم الموبايل</label><input name="identifier" placeholder="name@mail.com أو 01012345678" required></div>
-          <div class="field"><label>الباسورد</label><input name="password" type="password" placeholder="6 حروف على الأقل" required></div>
+          <div class="field"><label>الإيميل أو رقم الموبايل</label><input name="identifier" inputmode="email" dir="ltr" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="name@mail.com أو 01012345678" required></div>
+          <div class="field"><label>الباسورد</label><input name="password" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="6 حروف على الأقل" required></div>
           <button class="btn btn-primary" type="submit" style="width:100%">إنشاء الحساب</button>
         </form>` : `
         <form id="loginForm" data-form="login">
-          <div class="field"><label>الإيميل أو رقم الموبايل</label><input name="identifier" placeholder="name@mail.com أو 01012345678" required></div>
-          <div class="field"><label>الباسورد</label><input name="password" type="password" placeholder="••••••••" required></div>
+          <div class="field"><label>الإيميل أو رقم الموبايل</label><input name="identifier" inputmode="email" dir="ltr" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="name@mail.com أو 01012345678" required></div>
+          <div class="field"><label>الباسورد</label><input name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="••••••••" required></div>
           <button class="btn btn-primary" type="submit" style="width:100%">دخول</button>
         </form>
         ${window.SB_LIVE ? '' : `<div style="margin-top:16px">
