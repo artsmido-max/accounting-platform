@@ -869,11 +869,19 @@
     </div>`;
   }
 
+  var LOCAL_VIDEOS = { '1.1': ['ماهية المحاسبة والمبادئ والأسس','6:15'], '1.2': ['المعادلة المحاسبية وهيكل المركز المالي','5:08'], '1.3': ['قاعدة القيد المزدوج وقواعد التسجيل','5:17'], '1.4': ['ميزان المراجعة واكتشاف الأخطاء','5:30'], '1.5': ['من ميزان المراجعة إلى الحسابات الختامية','5:35'], '1.6': ['طريقة الإجابة التحليلية: الحكم - التفسير - الدليل','6:25'], '1.7': ['سؤال JRE للوحدة الأولى وتطبيق تحليل المعاملات','6:39'], '1.8': ['ورقة عمل: ميزان مراجعة منشأة سلمى','6:49'] };
+  function localVideoHtml(l) {
+    var v = LOCAL_VIDEOS[String(l.code)];
+    if (!v) return '';
+    var src = './videos/lesson-' + String(l.code).replace('.', '-') + '.mp4';
+    return '<div class="video" style="margin-bottom:12px"><video controls preload="metadata" playsinline style="width:100%;border-radius:12px;background:#000;display:block" src="' + src + '" data-local-video="' + esc(String(l.code)) + '"></video><div class="cap"><b>' + esc(v[0]) + '</b><span>' + v[1] + '</span></div></div>';
+  }
   function videoHtml(l) {
     const vids = l.media || [];
     const canManage = DB.auth.current().role === 'admin' || l.subject.owner_id === DB.auth.current().id;
     return `<div class="card pad">
       <h3 style="margin-bottom:10px">فيديوهات الشرح</h3>
+      ${localVideoHtml(l)}
       ${vids.length ? vids.map((m) => `
         <div class="video ${m.youtube_id ? '' : 'empty'}" style="margin-bottom:12px">
           <div class="frame">
