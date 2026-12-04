@@ -445,6 +445,7 @@
     const mine = await DB.access.mine();
     const active = mine.filter((s) => new Date(s.ends_at) > new Date());
     const published = subs.filter((s) => s.status === 'published');
+    if (u.role === 'student' && published.length === 1) { __LOC.hash = '#/subject/' + published[0].id; return ''; }
     return `
       <div class="page-head">
         <div>
