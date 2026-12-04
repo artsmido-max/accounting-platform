@@ -133,8 +133,16 @@
   async function render() {
     const my = ++seq;
     S.route = parseHash();
+    if (S.route.name === 'login' && S.route.q.get('mode') === 'signup') S.loginMode = 'up';
     const u = DB.auth.current();
-    if (!u && S.route.name !== 'login') { __LOC.hash = '#/login'; return; }
+    if (window.__landing && window.__landing.names[S.route.name]) {
+      const html = await window.__landing.html(S.route.name, !!u);
+      if (my !== seq) return;
+      $('#app').innerHTML = html + '<div class="toasts" id="toasts"></div>';
+      resetScroll();
+      return;
+    }
+    if (!u && S.route.name !== 'login') { __LOC.hash = '#/welcome'; return; }
     if (u && S.route.name === 'login') { __LOC.hash = '#/home'; return; }
     let body = '';
     try {
@@ -445,7 +453,6 @@
     const mine = await DB.access.mine();
     const active = mine.filter((s) => new Date(s.ends_at) > new Date());
     const published = subs.filter((s) => s.status === 'published');
-    if (u.role === 'student' && published.length === 1) { __LOC.hash = '#/subject/' + published[0].id; return ''; }
     return `
       <div class="page-head">
         <div>
@@ -1433,7 +1440,7 @@
   /* -------------------------------- boot -------------------------------- */
   window.__boot = async () => {
     await DB.ready();
-    if (!__LOC.hash) __LOC.hash = DB.auth.current() ? '#/home' : '#/login';
+    if (!__LOC.hash) __LOC.hash = DB.auth.current() ? '#/home' : '#/welcome';
     await render();
   };
 })();

@@ -1,11 +1,11 @@
-(function(){const D=(a,t)=>document.querySelector(a),l=a=>String(a??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]),y=a=>l(a).replace(/\n/g,"<br>"),b={route:{name:"home",id:"",q:new URLSearchParams},tab:"شرح",quiz:{},drawer:null,loginMode:"in",preview:null,ownerTab:"overview",openUnits:{},importing:!1,busy:!1},L=[{k:"شرح",label:"الشرح"},{k:"انفوجرافيك",label:"الإنفوجرافيك"},{k:"خريطة",label:"المخطط"},{k:"كروت",label:"الفلاش كاردز"},{k:"ورقة عمل",label:"ورقة العمل"},{k:"كويز",label:"الكويز"},{k:"فيديو",label:"الفيديو"}],O={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/>',teacher:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 6a3 3 0 0 1 0 6"/><path d="M17 14a5 5 0 0 1 4 5"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',lock:'<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',comment:'<path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.5-5A8 8 0 1 1 21 12z"/>',trash:'<path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/>',undo:'<path d="M9 7 4 12l5 5"/><path d="M4 12h9a6 6 0 0 1 0 12h-2"/>',plus:'<path d="M12 5v14M5 12h14"/>',print:'<path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 16h10v4H7z"/>',play:'<path d="M8 5l11 7-11 7z"/>',check:'<path d="M4 12l5 5L20 6"/>',alert:'<path d="M12 4 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'};function h(a,t){return'<svg width="'+(t||14)+'" height="'+(t||14)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;flex:0 0 auto">'+(O[a]||"")+"</svg>"}function T(a){const t=String(a||"").trim();if(!t)return"";if(/^[\w-]{11}$/.test(t))return t;const s=t.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return s?s[1]:""}function v(a,t){const s=D("#toasts");if(!s){alert(a);return}const e=document.createElement("div");e.className="toast "+(t||""),e.innerHTML='<span class="tdot '+(t||"")+'"></span><span>'+l(a)+"</span>",s.appendChild(e),setTimeout(()=>{e.style.opacity="0",e.style.transform="translateY(6px)",e.style.transition=".3s",setTimeout(()=>e.remove(),320)},4200)}function w(a){if(!a)return"";const t=new Date(a),s=(Date.now()-t)/1e3;return s<60?"دلوقتي":s<3600?"قبل "+Math.floor(s/60)+" دقيقة":s<86400?"قبل "+Math.floor(s/3600)+" ساعة":s<86400*7?"قبل "+Math.floor(s/86400)+" يوم":t.toLocaleDateString("ar-EG",{day:"numeric",month:"short",year:"numeric"})}const M=a=>({submitted:"تم الإرسال",review:"تحت المراجعة",published:"منشور",rejected:"محتاج تعديل"})[a]||a,S=a=>({submitted:"gray",review:"amber",published:"green",rejected:"red"})[a]||"gray",k=a=>({student:"طالب",teacher:"معلم",admin:"إدارة"})[a]||a,B=a=>a==="teacher"?"violet":a==="admin"?"amber":"gray",I=a=>(a||"?").trim().charAt(0);function V(){const a=(__LOC.hash||"").replace(/^#\/?/,""),[t,s]=a.split("?"),e=t.split("/").filter(Boolean);return{name:e[0]||"home",id:e[1]?decodeURIComponent(e[1]):"",q:new URLSearchParams(s||"")}}function A(a){if(!a)return[];const t=[{href:"#/home",label:"الرئيسية",icon:h("home",18),k:"home"}];return(a.role==="teacher"||a.role==="admin")&&t.push({href:"#/teacher",label:"لوحة المعلم",icon:h("teacher",18),k:"teacher"}),a.role==="admin"&&t.push({href:"#/admin",label:"لوحة المالك",icon:h("gear",18),k:"admin"}),t.push({href:"#/me",label:"حسابي",icon:h("user",18),k:"me"}),t}function H(a,t){if(!a)return t+'<div class="toasts" id="toasts"></div>';const s=A(a),e=b.route.name;return`
+(function(){const D=(a,t)=>document.querySelector(a),l=a=>String(a??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]),y=a=>l(a).replace(/\n/g,"<br>"),p={route:{name:"home",id:"",q:new URLSearchParams},tab:"شرح",quiz:{},drawer:null,loginMode:"in",preview:null,ownerTab:"overview",openUnits:{},importing:!1,busy:!1},L=[{k:"شرح",label:"الشرح"},{k:"انفوجرافيك",label:"الإنفوجرافيك"},{k:"خريطة",label:"المخطط"},{k:"كروت",label:"الفلاش كاردز"},{k:"ورقة عمل",label:"ورقة العمل"},{k:"كويز",label:"الكويز"},{k:"فيديو",label:"الفيديو"}],T={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/>',teacher:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 6a3 3 0 0 1 0 6"/><path d="M17 14a5 5 0 0 1 4 5"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',lock:'<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',comment:'<path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.5-5A8 8 0 1 1 21 12z"/>',trash:'<path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/>',undo:'<path d="M9 7 4 12l5 5"/><path d="M4 12h9a6 6 0 0 1 0 12h-2"/>',plus:'<path d="M12 5v14M5 12h14"/>',print:'<path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 16h10v4H7z"/>',play:'<path d="M8 5l11 7-11 7z"/>',check:'<path d="M4 12l5 5L20 6"/>',alert:'<path d="M12 4 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'};function h(a,t){return'<svg width="'+(t||14)+'" height="'+(t||14)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;flex:0 0 auto">'+(T[a]||"")+"</svg>"}function O(a){const t=String(a||"").trim();if(!t)return"";if(/^[\w-]{11}$/.test(t))return t;const s=t.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return s?s[1]:""}function v(a,t){const s=D("#toasts");if(!s){alert(a);return}const e=document.createElement("div");e.className="toast "+(t||""),e.innerHTML='<span class="tdot '+(t||"")+'"></span><span>'+l(a)+"</span>",s.appendChild(e),setTimeout(()=>{e.style.opacity="0",e.style.transform="translateY(6px)",e.style.transition=".3s",setTimeout(()=>e.remove(),320)},4200)}function w(a){if(!a)return"";const t=new Date(a),s=(Date.now()-t)/1e3;return s<60?"دلوقتي":s<3600?"قبل "+Math.floor(s/60)+" دقيقة":s<86400?"قبل "+Math.floor(s/3600)+" ساعة":s<86400*7?"قبل "+Math.floor(s/86400)+" يوم":t.toLocaleDateString("ar-EG",{day:"numeric",month:"short",year:"numeric"})}const S=a=>({submitted:"تم الإرسال",review:"تحت المراجعة",published:"منشور",rejected:"محتاج تعديل"})[a]||a,I=a=>({submitted:"gray",review:"amber",published:"green",rejected:"red"})[a]||"gray",k=a=>({student:"طالب",teacher:"معلم",admin:"إدارة"})[a]||a,B=a=>a==="teacher"?"violet":a==="admin"?"amber":"gray",z=a=>(a||"?").trim().charAt(0);function V(){const a=(__LOC.hash||"").replace(/^#\/?/,""),[t,s]=a.split("?"),e=t.split("/").filter(Boolean);return{name:e[0]||"home",id:e[1]?decodeURIComponent(e[1]):"",q:new URLSearchParams(s||"")}}function A(a){if(!a)return[];const t=[{href:"#/home",label:"الرئيسية",icon:h("home",18),k:"home"}];return(a.role==="teacher"||a.role==="admin")&&t.push({href:"#/teacher",label:"لوحة المعلم",icon:h("teacher",18),k:"teacher"}),a.role==="admin"&&t.push({href:"#/admin",label:"لوحة المالك",icon:h("gear",18),k:"admin"}),t.push({href:"#/me",label:"حسابي",icon:h("user",18),k:"me"}),t}function H(a,t){if(!a)return t+'<div class="toasts" id="toasts"></div>';const s=A(a),e=p.route.name;return`
       <header class="topbar"><div class="topbar-in">
         <a class="logo" href="#/home"><span class="mark">مح</span><span>منصة المحاسبة</span></a>
         <nav class="nav">
           ${s.map(i=>`<a href="${i.href}" class="${e===i.k?"active":""}">${i.label}</a>`).join("")}
         </nav>
         ${a?`<div class="userchip">
-          <span class="avatar ${a.role==="teacher"?"t":a.role==="admin"?"a":""}">${l(I(a.name))}</span>
+          <span class="avatar ${a.role==="teacher"?"t":a.role==="admin"?"a":""}">${l(z(a.name))}</span>
           <span class="who"><b>${l(a.name)}</b><span>${k(a.role)}</span></span>
         </div>`:""}
       </div></header>
@@ -16,7 +16,7 @@
       <h3>الصفحة دي مش متاحة لحسابك</h3>
       <p class="sub">${l(t)}</p>
       <div class="pill-row"><a class="btn btn-primary" href="#/home">رجوع للرئيسية</a></div>
-    </div>`}function j(){try{var a=document.querySelector(".acc-shell");a&&(a.scrollTop=0),document.scrollingElement&&(document.scrollingElement.scrollTop=0),window.scrollTo(0,0)}catch{}}let z=0;async function m(){const a=++z;b.route=V();const t=DB.auth.current();if(!t&&b.route.name!=="login"){__LOC.hash="#/login";return}if(t&&b.route.name==="login"){__LOC.hash="#/home";return}let s="";try{s=await({login:X,home:q,subject:N,lesson:F,paywall:R,teacher:rt,admin:mt,me:P}[b.route.name]||q)(b.route.id,b.route.q)}catch(e){console.error(e),s=U(e)}a===z&&(D("#app").innerHTML=H(t,s),j(),C(),b.drawer&&lt(),setTimeout(j,0),setTimeout(j,60),setTimeout(j,200),setTimeout(j,500))}window.__render=m,window.__toast=v,window.__state=b,document.addEventListener("click",async a=>{const t=a.target.closest("[data-act]");if(!t)return;const s=t.dataset.act;try{if(s==="login-mode"){b.loginMode=t.dataset.mode,m();return}if(s==="toggle-unit"){const e=t.dataset.unit,i=!!(t.parentElement&&t.parentElement.querySelector(".unit-body"));b.openUnits[e]=!i,m();return}if(s==="open-lesson"){__LOC.hash="#/lesson/"+t.dataset.code;return}if(s==="logout"){await DB.auth.signOut(),b.drawer=null,__LOC.hash="#/login";return}if(s==="tab"){b.tab=t.dataset.tab,m();return}if(s==="flip"){t.classList.toggle("on");return}if(s==="open-comments"){b.drawer={lessonId:t.dataset.lesson,block:t.dataset.block,label:t.dataset.label||"الدرس كله"},m();return}if(s==="close-drawer"){b.drawer=null,m();return}if(s==="del-comment"){await DB.comments.remove(t.dataset.id),v("تم حذف تعليقك (حذف ناعم — البيانات بتتحفظ في السجل).","ok"),m();return}if(s==="restore-comment"){await DB.comments.restore(t.dataset.id),v("تم استرجاع التعليق.","ok"),m();return}if(s==="tpl"){const i=t.tagName==="SELECT"?t.value:t.dataset.kind;await DB.teacher.setTemplate(t.dataset.id,i),v("تم تغيير شكل المخطط.","ok"),m();return}if(s==="opt"){const e=t.dataset.q,i=+t.dataset.i;b.quiz[e]={pick:i,checked:!0},m();return}if(s==="subscribe"){await DB.access.subscribe(t.dataset.subject,t.dataset.plan),v("تم تفعيل الاشتراك (وضع تجريبي).","ok"),__LOC.hash="#/subject/"+t.dataset.subject;return}if(s==="copy-code"){const e=t.dataset.code||"";try{await navigator.clipboard.writeText(e),v("تم نسخ الكود: "+e,"ok")}catch{v("الكود: "+e,"ok")}return}if(s==="focus-code"){const e=D('[data-form="redeem"] input[name="code"]');e&&(e.focus(),e.scrollIntoView({block:"center"}));return}if(s==="publish"){await DB.teacher.setStatus(t.dataset.id,t.dataset.status),v(t.dataset.status==="published"?"تم النشر.":"تم إلغاء النشر.","ok"),m();return}if(s==="archive"){await DB.teacher.archive(t.dataset.id),v("تمت الأرشفة (مفيش حذف نهائي).","warn"),m();return}if(s==="hide-comment"){await DB.moderation.hide(t.dataset.id,"مخالف لقواعد المنصة"),v("تم إخفاء التعليق (اتسجل في سجل التدقيق).","warn"),m();return}if(s==="unhide-comment"){await DB.moderation.unhide(t.dataset.id),v("تم إرجاع التعليق.","ok"),m();return}if(s==="ban-now"){const e=(__LOC.hash.split("/")[2]||"").split("?")[0];await DB.moderation.ban({subjectId:e,userId:t.dataset.id,reason:"مخالف لقواعد المنصة"}),v("تم حظر الطالب من التعليق على المادة.","warn"),m();return}if(s==="unban"){await DB.moderation.unban(t.dataset.id),v("تم فك الحظر.","ok"),m();return}if(s==="owner-tab"){b.ownerTab=t.dataset.tab,m();return}if(s==="suspend-user"){await DB.admin.setUserStatus(t.dataset.id,t.dataset.status),v(t.dataset.status==="active"?"تم تنشيط الحساب.":"تم إيقاف الحساب.","warn"),m();return}if(s==="upload-review"){await DB.uploads.setStatus(t.dataset.id,"review"),v("الطلب بقى تحت المراجعة.","ok"),m();return}if(s==="upload-reject"){await DB.uploads.setStatus(t.dataset.id,"rejected","محتاج تعديل — راجع الملاحظات"),v("تم رفض الطلب (مسجل في التدقيق).","warn"),m();return}if(s==="upload-publish"){const i=(await DB.uploads.list()).find(p=>p.id===t.dataset.id);if(!i)throw new Error("الطلب مش موجود.");const d=IMPORTER.parse(i.text);if(!d.units.length)throw new Error("الملف مش مفهوم — راجع التنسيق.");const r=await DB.teacher.createSubject({title:i.title,grade:i.grade,term:i.term,description:i.note});let o=0;for(const p of d.units){const f=await DB.teacher.addUnit({subjectId:r.id,title:p.title,pages:p.pages,big:p.big});for(const g of p.lessons)await DB.teacher.addLesson({subjectId:r.id,unitId:f.id,title:g.title,pages:g.pages,code:g.code,content:{blocks:g.blocks||[],infographics:[],cards:g.cards||[]},practice:g.practice||[]}),o++}await DB.teacher.setStatus(r.id,"published"),await DB.uploads.markPublished(i.id,r.id),v('اتنشرت مادة "'+i.title+'" بـ'+o+" درس.","ok"),__LOC.hash="#/subject/"+r.id;return}if(s==="toggle-access"){await DB.teacher.setLessonAccess(t.dataset.id,t.dataset.access),v("تم تغيير نوع الدرس (مجاني/مدفوع).","ok"),m();return}if(s==="mark-done"){await DB.catalog.markDone(t.dataset.id,t.dataset.done==="1"),m();return}if(s==="print"){window.print();return}if(s==="demo"){const e=t.dataset.role,i={student:["sara@mail.com","12345678"],teacher:["teacher@mail.com","12345678"],admin:["admin@mail.com","12345678"]}[e],d=D("#loginForm");d&&(d.identifier.value=i[0],d.password.value=i[1]),await DB.auth.signIn(i[0],i[1]),v("أهلاً بيك — دخلت كـ"+k(e),"ok"),__LOC.hash="#/home";return}if(s==="reset-demo"){DB.reset(),__LOC.hash="#/login",m();return}}catch(e){v(e.message||String(e),"err")}});async function E(a){if(a.__busy)return;const t=a.dataset.form,s=a.querySelector("button[type=submit]"),e=d=>a[d]?a[d].value:"",i=Array.from(a.querySelectorAll("[required]")).find(d=>!String(d.value||"").trim());if(i){i.focus(),v("املا الحقول المطلوبة الأول.","warn");return}a.__busy=!0;try{if(s&&(s.disabled=!0),t==="login")await DB.auth.signIn(e("identifier"),e("password")),v("أهلاً بيك 👋","ok"),__LOC.hash="#/home",m();else if(t==="signup")await DB.auth.signUp({name:e("name"),identifier:e("identifier"),password:e("password"),role:e("role")}),v("تم إنشاء الحساب.","ok"),__LOC.hash="#/home",m();else if(t==="comment"){const d=b.drawer||{};await DB.comments.add({lessonId:a.dataset.lesson,blockRef:d.block||"general",body:e("body")}),a.reset(),v("تم إضافة تعليقك.","ok"),m()}else if(t==="redeem")await DB.access.redeem(e("code")),v("تم تفعيل الكود ✅","ok"),m();else if(t==="subject"){const d=await DB.teacher.createSubject({title:e("title"),grade:e("grade"),term:e("term"),description:e("description")});v("تم إنشاء المادة كمسودة.","ok"),__LOC.hash="#/teacher/"+d.id}else if(t==="unit")await DB.teacher.addUnit({subjectId:a.dataset.subject,title:e("title"),pages:e("pages"),big:e("big")}),v("تمت إضافة الوحدة.","ok"),m();else if(t==="lesson")await DB.teacher.addLesson({subjectId:a.dataset.subject,unitId:e("unit"),title:e("title"),pages:e("pages")}),v("تمت إضافة الدرس (مسودة).","ok"),m();else if(t==="video")await DB.media.set({lessonId:a.dataset.lesson,part:e("part"),title:e("title"),youtubeId:T(e("youtube"))}),v("تم حفظ مكان الفيديو.","ok"),m();else if(t==="ban")await DB.moderation.ban({subjectId:a.dataset.subject,userId:e("student"),reason:e("reason")}),v("تم حظر الطالب من التعليق على المادة دي.","warn"),m();else if(t==="upload"){const d=a.querySelector("input[type=file]");let r=e("text"),o="نص ملصوق";d&&d.files&&d.files[0]&&(r=await d.files[0].text(),o=d.files[0].name),await DB.uploads.create({title:e("title"),grade:e("grade"),term:e("term"),note:e("note"),filename:o,text:r}),a.reset(),v('تم إرسال الملف — هيتحوّل ويتراجع ويتنشر باسم "'+e("title")+'".',"ok"),m()}else if(t==="admin-import"){const d=e("text"),r=a.querySelector("input[type=file]");let o=d;!o&&r&&r.files&&r.files[0]&&(o=await r.files[0].text());const p=IMPORTER.parse(o);b.preview=Object.assign({},p,{title:e("title")||"مادة جديدة",grade:e("grade"),term:e("term"),description:e("description")}),v("تم التحويل: "+p.stats.units+" وحدة، "+p.stats.lessons+" درس.","ok"),m()}else if(t==="admin-import-save"){const d=b.preview;if(!d)throw new Error("مفيش محتوى محوّل.");const r=await DB.teacher.createSubject({title:d.title,grade:d.grade,term:d.term,description:d.description});let o=0;for(const p of d.units){const f=await DB.teacher.addUnit({subjectId:r.id,title:p.title,pages:p.pages,big:p.big});for(const g of p.lessons)await DB.teacher.addLesson({subjectId:r.id,unitId:f.id,title:g.title,pages:g.pages,code:g.code,content:{blocks:g.blocks||[],infographics:[],cards:g.cards||[]},practice:g.practice||[]}),o++}b.preview=null,v("اتعملت المادة بـ"+o+" درس (مسودة). راجعها وبعدين انشرها.","ok"),__LOC.hash="#/teacher/"+r.id}else if(t==="gen-code"){const d=await DB.codes.create({subjectId:a.dataset.subject,days:+e("days")||30,maxUses:+e("maxUses")||1,expiresAt:e("expires")||null});v("تم إنشاء الكود: "+(d&&d.code?d.code:""),"ok"),m()}else if(t==="codes"){const d=await DB.admin.createCodes({subjectId:e("subject"),days:+e("days"),count:+e("count"),maxUses:+e("maxUses")});v("تم توليد "+d.length+" كود.","ok"),m()}else if(t==="import"){const d=e("text"),r=a.querySelector("input[type=file]");let o=d;!o&&r&&r.files&&r.files[0]&&(o=await r.files[0].text());const p=IMPORTER.parse(o);b.preview=Object.assign({},p,{subjectId:a.dataset.subject,unitId:e("unit")}),v("تم التحويل: "+p.stats.units+" وحدة، "+p.stats.lessons+" درس.","ok"),m()}else if(t==="import-save"){const d=b.preview;if(!d)throw new Error("مفيش محتوى محوّل.");let r=0,o=0;for(const p of d.units){let f=o===0&&d.unitId&&d.unitId!=="new"?d.unitId:null;f||(f=(await DB.teacher.addUnit({subjectId:d.subjectId,title:p.title||"وحدة جديدة",pages:p.pages||"",big:p.big||""})).id);for(const g of p.lessons)await DB.teacher.addLesson({subjectId:d.subjectId,unitId:f,title:g.title,pages:g.pages,code:g.code,content:{blocks:g.blocks||[],infographics:[],cards:g.cards||[]},practice:g.practice||[]}),r++;o++}b.preview=null,v("تم حفظ "+r+" درس في المادة.","ok"),__LOC.hash="#/teacher/"+d.subjectId}}catch(d){v(d.message||String(d),"err")}finally{s&&(s.disabled=!1),a.__busy=!1}}document.addEventListener("submit",a=>{const t=a.target.closest("form[data-form]");t&&(a.preventDefault(),E(t))}),document.addEventListener("click",a=>{const t=a.target.closest('button[type="submit"]');if(!t||t.disabled)return;const s=t.closest("form[data-form]");s&&(a.preventDefault(),E(s))}),window.addEventListener("hashchange",()=>{b.drawer=null,b.tab="شرح",m()});async function X(){const a=b.loginMode==="up";return`<div class="auth">
+    </div>`}function j(){try{var a=document.querySelector(".acc-shell");a&&(a.scrollTop=0),document.scrollingElement&&(document.scrollingElement.scrollTop=0),window.scrollTo(0,0)}catch{}}let M=0;async function m(){const a=++M;p.route=V(),p.route.name==="login"&&p.route.q.get("mode")==="signup"&&(p.loginMode="up");const t=DB.auth.current();if(window.__landing&&window.__landing.names[p.route.name]){const e=await window.__landing.html(p.route.name,!!t);if(a!==M)return;D("#app").innerHTML=e+'<div class="toasts" id="toasts"></div>',j();return}if(!t&&p.route.name!=="login"){__LOC.hash="#/welcome";return}if(t&&p.route.name==="login"){__LOC.hash="#/home";return}let s="";try{s=await({login:X,home:q,subject:N,lesson:F,paywall:R,teacher:rt,admin:mt,me:P}[p.route.name]||q)(p.route.id,p.route.q)}catch(e){console.error(e),s=U(e)}a===M&&(D("#app").innerHTML=H(t,s),j(),C(),p.drawer&&lt(),setTimeout(j,0),setTimeout(j,60),setTimeout(j,200),setTimeout(j,500))}window.__render=m,window.__toast=v,window.__state=p,document.addEventListener("click",async a=>{const t=a.target.closest("[data-act]");if(!t)return;const s=t.dataset.act;try{if(s==="login-mode"){p.loginMode=t.dataset.mode,m();return}if(s==="toggle-unit"){const e=t.dataset.unit,i=!!(t.parentElement&&t.parentElement.querySelector(".unit-body"));p.openUnits[e]=!i,m();return}if(s==="open-lesson"){__LOC.hash="#/lesson/"+t.dataset.code;return}if(s==="logout"){await DB.auth.signOut(),p.drawer=null,__LOC.hash="#/login";return}if(s==="tab"){p.tab=t.dataset.tab,m();return}if(s==="flip"){t.classList.toggle("on");return}if(s==="open-comments"){p.drawer={lessonId:t.dataset.lesson,block:t.dataset.block,label:t.dataset.label||"الدرس كله"},m();return}if(s==="close-drawer"){p.drawer=null,m();return}if(s==="del-comment"){await DB.comments.remove(t.dataset.id),v("تم حذف تعليقك (حذف ناعم — البيانات بتتحفظ في السجل).","ok"),m();return}if(s==="restore-comment"){await DB.comments.restore(t.dataset.id),v("تم استرجاع التعليق.","ok"),m();return}if(s==="tpl"){const i=t.tagName==="SELECT"?t.value:t.dataset.kind;await DB.teacher.setTemplate(t.dataset.id,i),v("تم تغيير شكل المخطط.","ok"),m();return}if(s==="opt"){const e=t.dataset.q,i=+t.dataset.i;p.quiz[e]={pick:i,checked:!0},m();return}if(s==="subscribe"){await DB.access.subscribe(t.dataset.subject,t.dataset.plan),v("تم تفعيل الاشتراك (وضع تجريبي).","ok"),__LOC.hash="#/subject/"+t.dataset.subject;return}if(s==="copy-code"){const e=t.dataset.code||"";try{await navigator.clipboard.writeText(e),v("تم نسخ الكود: "+e,"ok")}catch{v("الكود: "+e,"ok")}return}if(s==="focus-code"){const e=D('[data-form="redeem"] input[name="code"]');e&&(e.focus(),e.scrollIntoView({block:"center"}));return}if(s==="publish"){await DB.teacher.setStatus(t.dataset.id,t.dataset.status),v(t.dataset.status==="published"?"تم النشر.":"تم إلغاء النشر.","ok"),m();return}if(s==="archive"){await DB.teacher.archive(t.dataset.id),v("تمت الأرشفة (مفيش حذف نهائي).","warn"),m();return}if(s==="hide-comment"){await DB.moderation.hide(t.dataset.id,"مخالف لقواعد المنصة"),v("تم إخفاء التعليق (اتسجل في سجل التدقيق).","warn"),m();return}if(s==="unhide-comment"){await DB.moderation.unhide(t.dataset.id),v("تم إرجاع التعليق.","ok"),m();return}if(s==="ban-now"){const e=(__LOC.hash.split("/")[2]||"").split("?")[0];await DB.moderation.ban({subjectId:e,userId:t.dataset.id,reason:"مخالف لقواعد المنصة"}),v("تم حظر الطالب من التعليق على المادة.","warn"),m();return}if(s==="unban"){await DB.moderation.unban(t.dataset.id),v("تم فك الحظر.","ok"),m();return}if(s==="owner-tab"){p.ownerTab=t.dataset.tab,m();return}if(s==="suspend-user"){await DB.admin.setUserStatus(t.dataset.id,t.dataset.status),v(t.dataset.status==="active"?"تم تنشيط الحساب.":"تم إيقاف الحساب.","warn"),m();return}if(s==="upload-review"){await DB.uploads.setStatus(t.dataset.id,"review"),v("الطلب بقى تحت المراجعة.","ok"),m();return}if(s==="upload-reject"){await DB.uploads.setStatus(t.dataset.id,"rejected","محتاج تعديل — راجع الملاحظات"),v("تم رفض الطلب (مسجل في التدقيق).","warn"),m();return}if(s==="upload-publish"){const i=(await DB.uploads.list()).find(b=>b.id===t.dataset.id);if(!i)throw new Error("الطلب مش موجود.");const n=IMPORTER.parse(i.text);if(!n.units.length)throw new Error("الملف مش مفهوم — راجع التنسيق.");const r=await DB.teacher.createSubject({title:i.title,grade:i.grade,term:i.term,description:i.note});let o=0;for(const b of n.units){const f=await DB.teacher.addUnit({subjectId:r.id,title:b.title,pages:b.pages,big:b.big});for(const g of b.lessons)await DB.teacher.addLesson({subjectId:r.id,unitId:f.id,title:g.title,pages:g.pages,code:g.code,content:{blocks:g.blocks||[],infographics:[],cards:g.cards||[]},practice:g.practice||[]}),o++}await DB.teacher.setStatus(r.id,"published"),await DB.uploads.markPublished(i.id,r.id),v('اتنشرت مادة "'+i.title+'" بـ'+o+" درس.","ok"),__LOC.hash="#/subject/"+r.id;return}if(s==="toggle-access"){await DB.teacher.setLessonAccess(t.dataset.id,t.dataset.access),v("تم تغيير نوع الدرس (مجاني/مدفوع).","ok"),m();return}if(s==="mark-done"){await DB.catalog.markDone(t.dataset.id,t.dataset.done==="1"),m();return}if(s==="print"){window.print();return}if(s==="demo"){const e=t.dataset.role,i={student:["sara@mail.com","12345678"],teacher:["teacher@mail.com","12345678"],admin:["admin@mail.com","12345678"]}[e],n=D("#loginForm");n&&(n.identifier.value=i[0],n.password.value=i[1]),await DB.auth.signIn(i[0],i[1]),v("أهلاً بيك — دخلت كـ"+k(e),"ok"),__LOC.hash="#/home";return}if(s==="reset-demo"){DB.reset(),__LOC.hash="#/login",m();return}}catch(e){v(e.message||String(e),"err")}});async function E(a){if(a.__busy)return;const t=a.dataset.form,s=a.querySelector("button[type=submit]"),e=n=>a[n]?a[n].value:"",i=Array.from(a.querySelectorAll("[required]")).find(n=>!String(n.value||"").trim());if(i){i.focus(),v("املا الحقول المطلوبة الأول.","warn");return}a.__busy=!0;try{if(s&&(s.disabled=!0),t==="login")await DB.auth.signIn(e("identifier"),e("password")),v("أهلاً بيك 👋","ok"),__LOC.hash="#/home",m();else if(t==="signup")await DB.auth.signUp({name:e("name"),identifier:e("identifier"),password:e("password"),role:e("role")}),v("تم إنشاء الحساب.","ok"),__LOC.hash="#/home",m();else if(t==="comment"){const n=p.drawer||{};await DB.comments.add({lessonId:a.dataset.lesson,blockRef:n.block||"general",body:e("body")}),a.reset(),v("تم إضافة تعليقك.","ok"),m()}else if(t==="redeem")await DB.access.redeem(e("code")),v("تم تفعيل الكود ✅","ok"),m();else if(t==="subject"){const n=await DB.teacher.createSubject({title:e("title"),grade:e("grade"),term:e("term"),description:e("description")});v("تم إنشاء المادة كمسودة.","ok"),__LOC.hash="#/teacher/"+n.id}else if(t==="unit")await DB.teacher.addUnit({subjectId:a.dataset.subject,title:e("title"),pages:e("pages"),big:e("big")}),v("تمت إضافة الوحدة.","ok"),m();else if(t==="lesson")await DB.teacher.addLesson({subjectId:a.dataset.subject,unitId:e("unit"),title:e("title"),pages:e("pages")}),v("تمت إضافة الدرس (مسودة).","ok"),m();else if(t==="video")await DB.media.set({lessonId:a.dataset.lesson,part:e("part"),title:e("title"),youtubeId:O(e("youtube"))}),v("تم حفظ مكان الفيديو.","ok"),m();else if(t==="ban")await DB.moderation.ban({subjectId:a.dataset.subject,userId:e("student"),reason:e("reason")}),v("تم حظر الطالب من التعليق على المادة دي.","warn"),m();else if(t==="upload"){const n=a.querySelector("input[type=file]");let r=e("text"),o="نص ملصوق";n&&n.files&&n.files[0]&&(r=await n.files[0].text(),o=n.files[0].name),await DB.uploads.create({title:e("title"),grade:e("grade"),term:e("term"),note:e("note"),filename:o,text:r}),a.reset(),v('تم إرسال الملف — هيتحوّل ويتراجع ويتنشر باسم "'+e("title")+'".',"ok"),m()}else if(t==="admin-import"){const n=e("text"),r=a.querySelector("input[type=file]");let o=n;!o&&r&&r.files&&r.files[0]&&(o=await r.files[0].text());const b=IMPORTER.parse(o);p.preview=Object.assign({},b,{title:e("title")||"مادة جديدة",grade:e("grade"),term:e("term"),description:e("description")}),v("تم التحويل: "+b.stats.units+" وحدة، "+b.stats.lessons+" درس.","ok"),m()}else if(t==="admin-import-save"){const n=p.preview;if(!n)throw new Error("مفيش محتوى محوّل.");const r=await DB.teacher.createSubject({title:n.title,grade:n.grade,term:n.term,description:n.description});let o=0;for(const b of n.units){const f=await DB.teacher.addUnit({subjectId:r.id,title:b.title,pages:b.pages,big:b.big});for(const g of b.lessons)await DB.teacher.addLesson({subjectId:r.id,unitId:f.id,title:g.title,pages:g.pages,code:g.code,content:{blocks:g.blocks||[],infographics:[],cards:g.cards||[]},practice:g.practice||[]}),o++}p.preview=null,v("اتعملت المادة بـ"+o+" درس (مسودة). راجعها وبعدين انشرها.","ok"),__LOC.hash="#/teacher/"+r.id}else if(t==="gen-code"){const n=await DB.codes.create({subjectId:a.dataset.subject,days:+e("days")||30,maxUses:+e("maxUses")||1,expiresAt:e("expires")||null});v("تم إنشاء الكود: "+(n&&n.code?n.code:""),"ok"),m()}else if(t==="codes"){const n=await DB.admin.createCodes({subjectId:e("subject"),days:+e("days"),count:+e("count"),maxUses:+e("maxUses")});v("تم توليد "+n.length+" كود.","ok"),m()}else if(t==="import"){const n=e("text"),r=a.querySelector("input[type=file]");let o=n;!o&&r&&r.files&&r.files[0]&&(o=await r.files[0].text());const b=IMPORTER.parse(o);p.preview=Object.assign({},b,{subjectId:a.dataset.subject,unitId:e("unit")}),v("تم التحويل: "+b.stats.units+" وحدة، "+b.stats.lessons+" درس.","ok"),m()}else if(t==="import-save"){const n=p.preview;if(!n)throw new Error("مفيش محتوى محوّل.");let r=0,o=0;for(const b of n.units){let f=o===0&&n.unitId&&n.unitId!=="new"?n.unitId:null;f||(f=(await DB.teacher.addUnit({subjectId:n.subjectId,title:b.title||"وحدة جديدة",pages:b.pages||"",big:b.big||""})).id);for(const g of b.lessons)await DB.teacher.addLesson({subjectId:n.subjectId,unitId:f,title:g.title,pages:g.pages,code:g.code,content:{blocks:g.blocks||[],infographics:[],cards:g.cards||[]},practice:g.practice||[]}),r++;o++}p.preview=null,v("تم حفظ "+r+" درس في المادة.","ok"),__LOC.hash="#/teacher/"+n.subjectId}}catch(n){v(n.message||String(n),"err")}finally{s&&(s.disabled=!1),a.__busy=!1}}document.addEventListener("submit",a=>{const t=a.target.closest("form[data-form]");t&&(a.preventDefault(),E(t))}),document.addEventListener("click",a=>{const t=a.target.closest('button[type="submit"]');if(!t||t.disabled)return;const s=t.closest("form[data-form]");s&&(a.preventDefault(),E(s))}),window.addEventListener("hashchange",()=>{p.drawer=null,p.tab="شرح",m()});async function X(){const a=p.loginMode==="up";return`<div class="auth">
       <div class="brandside">
         <div>
           <div class="logo" style="color:#fff;font-size:18px"><span class="mark" style="background:rgba(255,255,255,.18)">مح</span> منصة المحاسبة</div>
@@ -61,7 +61,7 @@
         </div>`}`}
         <div class="small-note" style="margin-top:18px">${window.SB_LIVE?"حسابك محفوظ على السيرفر، والباسورد مشفّر — مش على جهازك.":"في النسخة الحقيقية: تأكيد الإيميل/OTP على الموبايل، وباسورد مشفر — مش مخزّن على الجهاز."}</div>
       </div></div>
-    </div>`}async function q(){const a=DB.auth.current(),t=await DB.catalog.subjects(),e=(await DB.access.mine()).filter(d=>new Date(d.ends_at)>new Date),i=t.filter(d=>d.status==="published");return a.role==="student"&&i.length===1?(__LOC.hash="#/subject/"+i[0].id,""):`
+    </div>`}async function q(){const a=DB.auth.current(),t=await DB.catalog.subjects(),e=(await DB.access.mine()).filter(n=>new Date(n.ends_at)>new Date),i=t.filter(n=>n.status==="published");return`
       <div class="page-head">
         <div>
           <div class="eyebrow">لوحة الطالب</div>
@@ -76,22 +76,22 @@
         <a class="btn btn-primary btn-sm" href="#/paywall/${i[0]?i[0].id:"s-acc"}">شوف خطط الترقية</a>
       </div>`}
       <div class="grid g2">
-        ${i.map(d=>`
+        ${i.map(n=>`
           <div class="card pad">
             <div class="pill-row" style="justify-content:space-between">
-              <span class="chip">${d.units_count} وحدات · ${d.lessons_count} درس</span>
-              ${d.subscribed?'<span class="chip green">مشترك</span>':'<span class="chip">مجاني</span>'}
+              <span class="chip">${n.units_count} وحدات · ${n.lessons_count} درس</span>
+              ${n.subscribed?'<span class="chip green">مشترك</span>':'<span class="chip">مجاني</span>'}
             </div>
-            <h3 style="margin:10px 0 4px;font-size:18px">${l(d.title)}</h3>
-            <div class="sub">${l(d.grade)} · ${l(d.term)}</div>
-            <p class="sub" style="margin-top:8px">${l(d.description||"")}</p>
+            <h3 style="margin:10px 0 4px;font-size:18px">${l(n.title)}</h3>
+            <div class="sub">${l(n.grade)} · ${l(n.term)}</div>
+            <p class="sub" style="margin-top:8px">${l(n.description||"")}</p>
             <div style="height:8px;border-radius:99px;background:#eef2f6;overflow:hidden;margin:12px 0 6px">
-              <i style="display:block;height:100%;width:${d.lessons_count?Math.round(d.done_count/d.lessons_count*100):0}%;background:linear-gradient(90deg,#0d9488,#14b8a6)"></i>
+              <i style="display:block;height:100%;width:${n.lessons_count?Math.round(n.done_count/n.lessons_count*100):0}%;background:linear-gradient(90deg,#0d9488,#14b8a6)"></i>
             </div>
-            <div class="hint">خلصت ${d.done_count} من ${d.lessons_count} درس</div>
+            <div class="hint">خلصت ${n.done_count} من ${n.lessons_count} درس</div>
             <div class="pill-row" style="margin-top:12px">
-              <a class="btn btn-primary btn-sm" href="#/subject/${d.id}">افتح المادة</a>
-              ${d.can_manage?`<a class="btn btn-sm" href="#/teacher/${d.id}">إدارة المادة</a>`:""}
+              <a class="btn btn-primary btn-sm" href="#/subject/${n.id}">افتح المادة</a>
+              ${n.can_manage?`<a class="btn btn-sm" href="#/teacher/${n.id}">إدارة المادة</a>`:""}
             </div>
           </div>`).join("")}
       </div>
@@ -109,7 +109,7 @@
           <p class="sub">نشر المواد، أكواد التفعيل، وسجل التدقيق (كل محاولة حذف أو تعديل).</p>
           <a class="btn btn-primary btn-sm" href="#/admin">افتح لوحة التحكم</a>
         </div>`:""}
-      </div>`:""}`}async function R(a){const t=await DB.catalog.subject(a),s=t.plans||[],e=s.find(d=>d.id==="free")||{name:"مجاني"},i=s.filter(d=>d.id!=="free");return`
+      </div>`:""}`}async function R(a){const t=await DB.catalog.subject(a),s=t.plans||[],e=s.find(n=>n.id==="free")||{name:"مجاني"},i=s.filter(n=>n.id!=="free");return`
       <div class="page-head"><div>
         <div class="eyebrow">الترقية</div>
         <h1 class="h1">اختار خطتك في ${l(t.title)}</h1>
@@ -130,11 +130,11 @@
         <div class="card pad" style="border-color:var(--brand-100);background:linear-gradient(180deg,var(--brand-50),#fff)">
           <span class="chip amber">الترقية</span>
           <h3 style="margin:8px 0 10px">تفتح باقي الـ${t.lessons_count} درس</h3>
-          ${i.map(d=>`
+          ${i.map(n=>`
             <div style="border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:9px;display:flex;align-items:center;gap:12px;background:#fff">
-              <div style="flex:1"><b>${l(d.name)}</b><div class="hint">${d.days} يوم · كل الدروس + فيديوهات الشرح + التعليقات</div></div>
-              <div style="font-weight:900;font-size:17px">${d.price} <small>ج.م</small></div>
-              ${window.SB_LIVE?'<button class="btn btn-primary btn-sm" data-act="focus-code">فعّل بكود</button>':`<button class="btn btn-primary btn-sm" data-act="subscribe" data-subject="${t.id}" data-plan="${d.id}">ترقية</button>`}
+              <div style="flex:1"><b>${l(n.name)}</b><div class="hint">${n.days} يوم · كل الدروس + فيديوهات الشرح + التعليقات</div></div>
+              <div style="font-weight:900;font-size:17px">${n.price} <small>ج.م</small></div>
+              ${window.SB_LIVE?'<button class="btn btn-primary btn-sm" data-act="focus-code">فعّل بكود</button>':`<button class="btn btn-primary btn-sm" data-act="subscribe" data-subject="${t.id}" data-plan="${n.id}">ترقية</button>`}
             </div>`).join("")}
           <div class="small-note">الأسعار أمثلة بتتعدل من لوحة التحكم. بوابة الدفع (فوري/بيموب) تتوصل في مرحلة لوحدها — الترقية دلوقتي بكود تفعيل، ونفس الكود بيشتغل بعد ما الدفع يتوصل.</div>
         </div>
@@ -172,7 +172,7 @@
           </div>`).join(""):'<div class="empty">مفيش اشتراكات.</div>'}
           <a class="btn btn-sm" href="#/home">تصفح المواد</a>
         </div>
-      </div>`}async function N(a){const t=await DB.catalog.subject(a),s=DB.auth.current(),e=r=>s.role==="admin"||t.owner_id===s.id||t.subscribed||r.access==="free",i=t.lessons_count;let d=0;return t.units.forEach(r=>r.lessons.forEach(o=>{o.done&&d++})),`
+      </div>`}async function N(a){const t=await DB.catalog.subject(a),s=DB.auth.current(),e=r=>s.role==="admin"||t.owner_id===s.id||t.subscribed||r.access==="free",i=t.lessons_count;let n=0;return t.units.forEach(r=>r.lessons.forEach(o=>{o.done&&n++})),`
       <div class="hero">
         <div class="pill-row">
           <span class="chip" style="background:rgba(255,255,255,.18);color:#fff;border-color:transparent">${l(t.grade)}</span>
@@ -182,21 +182,21 @@
         <h2 style="margin-top:10px">${l(t.title)}</h2>
         <div style="color:#d1fae5;font-size:13.5px;margin-top:4px">${l(t.description||"")}</div>
         <div class="meta"><span>${t.units.length} وحدات</span><span>${i} درس</span><span>${t.subscribed?"اشتراكك فعّال":"مشتركش"}</span></div>
-        <div class="bar"><i style="width:${i?Math.round(d/i*100):0}%"></i></div>
-        <div style="color:#d1fae5;font-size:12px;margin-top:6px">خلصت ${d} من ${i}</div>
+        <div class="bar"><i style="width:${i?Math.round(n/i*100):0}%"></i></div>
+        <div style="color:#d1fae5;font-size:12px;margin-top:6px">خلصت ${n} من ${i}</div>
         <div class="pill-row" style="margin-top:14px">
           ${t.can_manage?`<a class="btn btn-sm" href="#/teacher/${t.id}">إدارة المادة</a>`:""}
           ${!t.subscribed&&s.role==="student"?`<a class="btn btn-sm" href="#/paywall/${t.id}">ترقية لفتح باقي الدروس</a>`:""}
         </div>
       </div>
       <div style="margin-top:18px">
-        ${t.units.map((r,o)=>{const p=b.openUnits[r.id]!==!1&&(b.openUnits[r.id]||o===0);return`<div class="unit">
+        ${t.units.map((r,o)=>{const b=p.openUnits[r.id]!==!1&&(p.openUnits[r.id]||o===0);return`<div class="unit">
             <div class="unit-head" data-act="toggle-unit" data-unit="${r.id}">
               <div class="unit-num">${r.n}</div>
               <div style="flex:1"><h4>${l(r.title)}</h4><div class="u-meta">${l(r.pages||"")} · ${r.lessons.length} دروس</div></div>
-              <span class="chip gray">${p?"▲":"▼"}</span>
+              <span class="chip gray">${b?"▲":"▼"}</span>
             </div>
-            ${p?`<div class="unit-body">${r.lessons.map(f=>`
+            ${b?`<div class="unit-body">${r.lessons.map(f=>`
               <div class="lrow" data-act="open-lesson" data-code="${f.code}">
                 <span class="code">${l(f.code)}</span>
                 <div class="t">${l(f.title)}<div class="pg">${l(f.pages||"")}</div></div>
@@ -225,24 +225,24 @@
             <a class="btn btn-primary" href="#/paywall/${t.subject_id}">ترقية الحساب</a>
             <a class="btn" href="#/lesson/1.1">شوف درس مجاني</a>
           </div>
-        </div>`;const i=await DB.comments.counts(t.id),d=`<div class="tabs">${L.map(o=>`<button class="tab ${b.tab===o.k?"active":""}" data-act="tab" data-tab="${o.k}">${o.label}${o.k==="فيديو"&&t.media.length?" ·":""}</button>`).join("")}</div>`;let r="";return b.tab==="شرح"?r=J(t,i):b.tab==="انفوجرافيك"?r=K(t):b.tab==="خريطة"?r=W(t):b.tab==="كروت"?r=Q(t):b.tab==="ورقة عمل"?r=Z(t):b.tab==="كويز"?r=tt(t):r=st(t),e+d+`<div class="lesson-grid">
+        </div>`;const i=await DB.comments.counts(t.id),n=`<div class="tabs">${L.map(o=>`<button class="tab ${p.tab===o.k?"active":""}" data-act="tab" data-tab="${o.k}">${o.label}${o.k==="فيديو"&&t.media.length?" ·":""}</button>`).join("")}</div>`;let r="";return p.tab==="شرح"?r=J(t,i):p.tab==="انفوجرافيك"?r=K(t):p.tab==="خريطة"?r=W(t):p.tab==="كروت"?r=Q(t):p.tab==="ورقة عمل"?r=Z(t):p.tab==="كويز"?r=tt(t):r=st(t),e+n+`<div class="lesson-grid">
       <div>${r}</div>
       <aside class="side-comments">${ot(t.id,"all","كل التعليقات")}</aside>
     </div>
     <div class="pill-row" style="margin-top:16px;justify-content:space-between">
       ${t.prev?`<a class="btn btn-sm" href="#/lesson/${t.prev.code}">→ ${l(t.prev.title)}</a>`:"<span></span>"}
       ${t.next?`<a class="btn btn-sm btn-primary" href="#/lesson/${t.next.code}">${l(t.next.title)} ←</a>`:"<span></span>"}
-    </div>`}function G(a,t,s,e){const i=e&&e[t]?e[t]:0;return`<div class="b-tools"><button class="b-btn" data-act="open-comments" data-lesson="${a.id}" data-block="${t}" data-label="${l(s)}">${h("comment",11)} ${i?i+" تعليق":"علّق"}</button></div>`}function J(a,t){const s=a.content.blocks||[];return s.length?'<div class="card pad">'+s.map((e,i)=>{const d="b:"+i,r="سطر "+(i+1);let o="";return e.t==="def"?o=`<div class="def">${y(e.x)}</div>`:e.t==="note"?o=`<div class="note"><b>ملاحظة: </b>${y(e.x)}</div>`:e.t==="ul"?o=`<ul class="ul">${(e.x||[]).map(p=>`<li>${y(p)}</li>`).join("")}</ul>`:e.t==="tbl"?o=`<table class="tbl"><thead><tr>${(e.head||[]).map(p=>`<th>${l(p)}</th>`).join("")}</tr></thead><tbody>${(e.rows||[]).map(p=>`<tr>${p.map(f=>`<td>${y(f)}</td>`).join("")}</tr>`).join("")}</tbody></table>`:o=`<p>${y(e.x)}</p>`,`<div class="block">${G(a,d,r,t)}${o}</div>`}).join("")+`<div class="sep"></div><div class="pill-row"><button class="btn btn-sm" data-act="open-comments" data-lesson="${a.id}" data-block="general" data-label="تعليق عام على الدرس">${h("comment",11)} أضف تعليق على الدرس</button></div></div>`:'<div class="card pad empty">مفيش شرح مكتوب للدرس ده لسه.</div>'}const x=(a,t)=>{const s=String(a||"").replace(/\s+/g," ").trim();if(s.length<=t)return s;const e=s.slice(0,t),i=e.lastIndexOf(" ");return(i>t*.6?e.slice(0,i):e).replace(/[،.:؛]$/,"")+"…"};function Y(a){const t=a.content||{},s=t.blocks||[],e=[],i=s.filter(u=>u.t==="p"&&u.x),d=s.find(u=>u.t==="def"&&u.x),r=s.filter(u=>u.t==="ul"),o=s.filter(u=>u.t==="tbl"),p=s.find(u=>u.t==="note"&&u.x),f=t.cards||[],c=(((t.infographics||[])[0]||{}).cards||[]).filter(u=>u.h);if(d?e.push({t:"المفهوم",c:"teal",leaves:[x(d.x,90)]}):i.length&&e.push({t:"المفهوم",c:"teal",leaves:[x(i[0].x,90)]}),r.length){const u=r.reduce(($,_)=>$.concat(_.x||[]),[]).slice(0,4).map($=>x($,55));u.length&&e.push({t:"النقاط الأساسية",c:"emerald",leaves:u})}o.slice(0,2).forEach(u=>{const $=(u.rows||[]).map(_=>x(_[0],45)).slice(0,4);$.length&&e.push({t:u.head&&u.head[0]||"جدول",c:"amber",leaves:$})}),p&&e.push({t:"مثال من الكتاب",c:"violet",leaves:[x(p.x,95)]});const n=d?i:i.slice(1);if(n.length&&e.length<5&&e.push({t:"من نص الدرس",c:"emerald",leaves:n.slice(0,3).map(u=>x(u.x,60))}),c.length&&e.length<5&&e.push({t:"أفكار الدرس",c:"violet",leaves:c.map(u=>x(u.h,40)).slice(0,4)}),f.length){const u=f.slice(0,3).map($=>x($[0],50)).filter(Boolean);u.length&&e.push({t:"أسئلة للمراجعة",c:"sky",leaves:u})}if((a.practice||[]).length&&e.push({t:"كويز الدرس",c:"rose",leaves:[a.practice.length+" أسئلة تفاعلية","بتصحيح وتفسير فوري"]}),e.length<3&&i.length){const $=String(i[0].x).split(/[.؟!،]\s*/).map(_=>_.trim()).filter(_=>_.length>12).slice(0,4).map(_=>x(_,45));$.length>=2&&e.push({t:"المطلوب منك",c:"amber",leaves:$})}return e.length<3&&t.sim&&e.push({t:"تدريب تفاعلي",c:"rose",leaves:["افتح تبويب الورقة وحل خطوة بخطوة","النتيجة بتتحفظ مع تقدّمك"]}),{center:a.title,code:a.code,pages:a.pages,branches:e.filter(u=>u.leaves.length).slice(0,6)}}function W(a){const t=a.template||"radial",s=DB.auth.current(),i=s&&(s.role==="admin"||a.subject&&a.subject.owner_id===s.id)?`<div class="tpl-row">
+    </div>`}function G(a,t,s,e){const i=e&&e[t]?e[t]:0;return`<div class="b-tools"><button class="b-btn" data-act="open-comments" data-lesson="${a.id}" data-block="${t}" data-label="${l(s)}">${h("comment",11)} ${i?i+" تعليق":"علّق"}</button></div>`}function J(a,t){const s=a.content.blocks||[];return s.length?'<div class="card pad">'+s.map((e,i)=>{const n="b:"+i,r="سطر "+(i+1);let o="";return e.t==="def"?o=`<div class="def">${y(e.x)}</div>`:e.t==="note"?o=`<div class="note"><b>ملاحظة: </b>${y(e.x)}</div>`:e.t==="ul"?o=`<ul class="ul">${(e.x||[]).map(b=>`<li>${y(b)}</li>`).join("")}</ul>`:e.t==="tbl"?o=`<table class="tbl"><thead><tr>${(e.head||[]).map(b=>`<th>${l(b)}</th>`).join("")}</tr></thead><tbody>${(e.rows||[]).map(b=>`<tr>${b.map(f=>`<td>${y(f)}</td>`).join("")}</tr>`).join("")}</tbody></table>`:o=`<p>${y(e.x)}</p>`,`<div class="block">${G(a,n,r,t)}${o}</div>`}).join("")+`<div class="sep"></div><div class="pill-row"><button class="btn btn-sm" data-act="open-comments" data-lesson="${a.id}" data-block="general" data-label="تعليق عام على الدرس">${h("comment",11)} أضف تعليق على الدرس</button></div></div>`:'<div class="card pad empty">مفيش شرح مكتوب للدرس ده لسه.</div>'}const x=(a,t)=>{const s=String(a||"").replace(/\s+/g," ").trim();if(s.length<=t)return s;const e=s.slice(0,t),i=e.lastIndexOf(" ");return(i>t*.6?e.slice(0,i):e).replace(/[،.:؛]$/,"")+"…"};function Y(a){const t=a.content||{},s=t.blocks||[],e=[],i=s.filter(u=>u.t==="p"&&u.x),n=s.find(u=>u.t==="def"&&u.x),r=s.filter(u=>u.t==="ul"),o=s.filter(u=>u.t==="tbl"),b=s.find(u=>u.t==="note"&&u.x),f=t.cards||[],c=(((t.infographics||[])[0]||{}).cards||[]).filter(u=>u.h);if(n?e.push({t:"المفهوم",c:"teal",leaves:[x(n.x,90)]}):i.length&&e.push({t:"المفهوم",c:"teal",leaves:[x(i[0].x,90)]}),r.length){const u=r.reduce(($,_)=>$.concat(_.x||[]),[]).slice(0,4).map($=>x($,55));u.length&&e.push({t:"النقاط الأساسية",c:"emerald",leaves:u})}o.slice(0,2).forEach(u=>{const $=(u.rows||[]).map(_=>x(_[0],45)).slice(0,4);$.length&&e.push({t:u.head&&u.head[0]||"جدول",c:"amber",leaves:$})}),b&&e.push({t:"مثال من الكتاب",c:"violet",leaves:[x(b.x,95)]});const d=n?i:i.slice(1);if(d.length&&e.length<5&&e.push({t:"من نص الدرس",c:"emerald",leaves:d.slice(0,3).map(u=>x(u.x,60))}),c.length&&e.length<5&&e.push({t:"أفكار الدرس",c:"violet",leaves:c.map(u=>x(u.h,40)).slice(0,4)}),f.length){const u=f.slice(0,3).map($=>x($[0],50)).filter(Boolean);u.length&&e.push({t:"أسئلة للمراجعة",c:"sky",leaves:u})}if((a.practice||[]).length&&e.push({t:"كويز الدرس",c:"rose",leaves:[a.practice.length+" أسئلة تفاعلية","بتصحيح وتفسير فوري"]}),e.length<3&&i.length){const $=String(i[0].x).split(/[.؟!،]\s*/).map(_=>_.trim()).filter(_=>_.length>12).slice(0,4).map(_=>x(_,45));$.length>=2&&e.push({t:"المطلوب منك",c:"amber",leaves:$})}return e.length<3&&t.sim&&e.push({t:"تدريب تفاعلي",c:"rose",leaves:["افتح تبويب الورقة وحل خطوة بخطوة","النتيجة بتتحفظ مع تقدّمك"]}),{center:a.title,code:a.code,pages:a.pages,branches:e.filter(u=>u.leaves.length).slice(0,6)}}function W(a){const t=a.template||"radial",s=DB.auth.current(),i=s&&(s.role==="admin"||a.subject&&a.subject.owner_id===s.id)?`<div class="tpl-row">
       <span class="hint" style="font-weight:700">شكل المخطط:</span>
       ${DIAGRAMS.TYPES.map(r=>`<button class="tpl-btn ${r.k===t?"on":""}" data-act="tpl" data-id="${a.id}" data-kind="${r.k}">${r.name}</button>`).join("")}
-    </div>`:"",d=t==="radial"&&window.NB?window.NB.boardFor(a):"";return d?i+'<div class="card pad">'+d+"</div>":i+DIAGRAMS.render(t,Y(a))}function K(a,t){const s=a.content.infographics||[],e=window.NB&&window.NB.boardFor?window.NB.boardFor(a):"",i=e?`<div class="card pad" style="margin-bottom:14px">${e}</div>`:"";return s.length?i+s.map((d,r)=>`<div class="card pad" style="margin-bottom:14px">
+    </div>`:"",n=t==="radial"&&window.NB?window.NB.boardFor(a):"";return n?i+'<div class="card pad">'+n+"</div>":i+DIAGRAMS.render(t,Y(a))}function K(a,t){const s=a.content.infographics||[],e=window.NB&&window.NB.boardFor?window.NB.boardFor(a):"",i=e?`<div class="card pad" style="margin-bottom:14px">${e}</div>`:"";return s.length?i+s.map((n,r)=>`<div class="card pad" style="margin-bottom:14px">
       <div class="pill-row" style="justify-content:space-between">
-        <div><div class="eyebrow">${l(d.unitLabel||"")}</div><h3 style="font-size:17px">${l(d.title||"")}</h3>
-        <div class="hint">${l(d.subtitle||"")}</div></div>
-        <button class="b-btn" data-act="open-comments" data-lesson="${a.id}" data-block="info:${r}" data-label="إنفوجرافيك: ${l(d.title||"")}">${h("comment",11)} علّق على الإنفوجرافيك</button>
+        <div><div class="eyebrow">${l(n.unitLabel||"")}</div><h3 style="font-size:17px">${l(n.title||"")}</h3>
+        <div class="hint">${l(n.subtitle||"")}</div></div>
+        <button class="b-btn" data-act="open-comments" data-lesson="${a.id}" data-block="info:${r}" data-label="إنفوجرافيك: ${l(n.title||"")}">${h("comment",11)} علّق على الإنفوجرافيك</button>
       </div>
       <div class="info-grid" style="margin-top:12px">
-        ${(d.cards||[]).map(o=>`<div class="icard">
+        ${(n.cards||[]).map(o=>`<div class="icard">
           <div class="n">${l(o.n)}</div><h5>${l(o.h)}</h5><p>${y(o.b)}</p>
           <div style="margin-top:8px"><button class="b-btn" data-act="open-comments" data-lesson="${a.id}" data-block="info:${r}:${l(o.n)}" data-label="كارت ${l(o.n)}: ${l(o.h)}">${h("comment",11)}</button></div>
         </div>`).join("")}
@@ -256,17 +256,17 @@
       </div>
       ${t.length?t.map((s,e)=>`<div style="border-bottom:1px solid var(--line);padding:10px 0">
         <div style="font-weight:700;font-size:13.5px">${e+1}. ${l(s.q)}</div>
-        <div class="hint" style="margin-top:4px">${(s.o||[]).map((i,d)=>["أ","ب","ج","د"][d]+") "+l(i[0])).join("   ")}</div>
+        <div class="hint" style="margin-top:4px">${(s.o||[]).map((i,n)=>["أ","ب","ج","د"][n]+") "+l(i[0])).join("   ")}</div>
       </div>`).join(""):'<div class="empty">مفيش أسئلة على الدرس ده.</div>'}
       <div class="small-note" style="margin-top:10px">في النسخة النهائية: ورقة العمل تتولد PDF باسم الطالب وتتصحح تلقائيًا.</div>
-    </div>`}function tt(a){const t=a.practice||[];if(!t.length)return'<div class="card pad empty">مفيش كويز على الدرس ده لسه.</div>';let s=0,e=0;return t.forEach(i=>{const d=b.quiz[i.id];d&&(e++,d.pick===i.a&&s++)}),`<div class="card pad">
+    </div>`}function tt(a){const t=a.practice||[];if(!t.length)return'<div class="card pad empty">مفيش كويز على الدرس ده لسه.</div>';let s=0,e=0;return t.forEach(i=>{const n=p.quiz[i.id];n&&(e++,n.pick===i.a&&s++)}),`<div class="card pad">
       <div class="pill-row" style="justify-content:space-between;margin-bottom:12px">
         <div><b>كويز الدرس</b><div class="hint">${t.length} سؤال · صح/غلط مع تفسير</div></div>
         <span class="chip ${e===t.length?s===t.length?"green":"amber":"gray"}">${e?s+" / "+t.length:"لسه مبدءتش"}</span>
       </div>
-      ${t.map(i=>{const d=b.quiz[i.id]||{};return`<div class="q"><div class="qq">${l(i.q)}</div>
-          ${(i.o||[]).map((r,o)=>`<div class="opt ${d.checked?o===i.a?"ok":d.pick===o?"bad":"":d.pick===o?"sel":""}" data-act="opt" data-q="${i.id}" data-i="${o}"><span class="k">${["أ","ب","ج","د"][o]}</span><span>${l(r[0])}</span></div>`).join("")}
-          ${d.checked?`<div class="exp">${d.pick===i.a?"صح. ":"غلط — الإجابة الصح: "+["أ","ب","ج","د"][i.a]+". "}${l(i.e||"")}</div>`:""}
+      ${t.map(i=>{const n=p.quiz[i.id]||{};return`<div class="q"><div class="qq">${l(i.q)}</div>
+          ${(i.o||[]).map((r,o)=>`<div class="opt ${n.checked?o===i.a?"ok":n.pick===o?"bad":"":n.pick===o?"sel":""}" data-act="opt" data-q="${i.id}" data-i="${o}"><span class="k">${["أ","ب","ج","د"][o]}</span><span>${l(r[0])}</span></div>`).join("")}
+          ${n.checked?`<div class="exp">${n.pick===i.a?"صح. ":"غلط — الإجابة الصح: "+["أ","ب","ج","د"][i.a]+". "}${l(i.e||"")}</div>`:""}
         </div>`}).join("")}
     </div>`}var at={"1.1":["ماهية المحاسبة والمبادئ والأسس","6:15"],"1.2":["المعادلة المحاسبية وهيكل المركز المالي","5:08"],"1.3":["قاعدة القيد المزدوج وقواعد التسجيل","5:17"],"1.4":["ميزان المراجعة واكتشاف الأخطاء","5:30"],"1.5":["من ميزان المراجعة إلى الحسابات الختامية","5:35"],"1.6":["طريقة الإجابة التحليلية: الحكم - التفسير - الدليل","6:25"],"1.7":["سؤال JRE للوحدة الأولى وتطبيق تحليل المعاملات","6:39"],"1.8":["ورقة عمل: ميزان مراجعة منشأة سلمى","6:49"]};function et(a){var t=at[String(a.code)];if(!t)return"";var s="./videos/lesson-"+String(a.code).replace(".","-")+".mp4";return'<div class="video" style="margin-bottom:12px"><video controls preload="metadata" playsinline style="width:100%;border-radius:12px;background:#000;display:block" src="'+s+'" data-local-video="'+l(String(a.code))+'"></video><div class="cap"><b>'+l(t[0])+"</b><span>"+t[1]+"</span></div></div>"}function st(a){const t=a.media||[],s=DB.auth.current().role==="admin"||a.subject.owner_id===DB.auth.current().id;return`<div class="card pad">
       <h3 style="margin-bottom:10px">فيديوهات الشرح</h3>
@@ -294,7 +294,7 @@
         </form></details>`:""}
     </div>`}function it(a){return a.length?(DB.auth.current(),a.map(t=>`<div class="cmt ${t.deleted_at?"deleted":""}">
       <div class="ch">
-        <span class="avatar ${t.author_role==="teacher"?"t":t.author_role==="admin"?"a":""}" style="width:22px;height:22px;font-size:10px">${l(I(t.author))}</span>
+        <span class="avatar ${t.author_role==="teacher"?"t":t.author_role==="admin"?"a":""}" style="width:22px;height:22px;font-size:10px">${l(z(t.author))}</span>
         <b>${l(t.author)}</b>
         <span class="chip ${B(t.author_role)}" style="font-size:10px;padding:1px 6px">${k(t.author_role)}</span>
         <span class="when">${w(t.created_at)}</span>
@@ -302,13 +302,13 @@
       <p>${y(t.body)}</p>
       ${t.hidden?`<div class="warnbox" style="margin:6px 0;font-size:11.5px">مخفي ${t.hidden_by_name?"بواسطة "+l(t.hidden_by_name):""}${t.hidden_reason?" — "+l(t.hidden_reason):""}</div>`:""}
       <div class="acts">
-        ${t.block_ref&&t.block_ref!=="general"?`<span class="anchor">${l(dt(t.block_ref))}</span>`:""}
+        ${t.block_ref&&t.block_ref!=="general"?`<span class="anchor">${l(nt(t.block_ref))}</span>`:""}
         ${t.deleted_at?`<span class="hint">محذوف ${t.deleted_by_name?"بواسطة "+l(t.deleted_by_name):""} — البيانات محفوظة في السجل</span>`:""}
         ${t.can_hide?`<button class="b-btn" data-act="hide-comment" data-id="${t.id}">${h("shield",11)} إخفاء</button>`:""}
         ${t.can_unhide?`<button class="b-btn" data-act="unhide-comment" data-id="${t.id}">${h("undo",11)} إرجاع</button>`:""}
         ${t.can_delete?`<button class="b-btn" data-act="del-comment" data-id="${t.id}">${h("trash",11)} حذف</button>`:""}
         ${t.can_restore?`<button class="b-btn" data-act="restore-comment" data-id="${t.id}">${h("undo",11)} استرجاع</button>`:""}
-      </div></div>`).join("")):'<div class="empty">مفيش تعليقات هنا لسه. كن أول واحد يعلّق.</div>'}function dt(a){return a.startsWith("b:")?"سطر "+(+a.slice(2)+1):a.startsWith("info:")?"إنفوجرافيك":a==="video"?"فيديو الشرح":a==="cards"?"فلاش كاردز":a}async function C(){const a=Array.from(document.querySelectorAll("[data-comments]"));for(const t of a){const[s,e]=t.dataset.comments.split("|");try{t.innerHTML=it(await DB.comments.list(s,e==="all"?null:e))}catch(i){t.innerHTML='<div class="empty">'+l(i.message)+"</div>"}}}function nt(a,t,s){return`<section class="cmt-inline" id="cmt-inline">
+      </div></div>`).join("")):'<div class="empty">مفيش تعليقات هنا لسه. كن أول واحد يعلّق.</div>'}function nt(a){return a.startsWith("b:")?"سطر "+(+a.slice(2)+1):a.startsWith("info:")?"إنفوجرافيك":a==="video"?"فيديو الشرح":a==="cards"?"فلاش كاردز":a}async function C(){const a=Array.from(document.querySelectorAll("[data-comments]"));for(const t of a){const[s,e]=t.dataset.comments.split("|");try{t.innerHTML=it(await DB.comments.list(s,e==="all"?null:e))}catch(i){t.innerHTML='<div class="empty">'+l(i.message)+"</div>"}}}function dt(a,t,s){return`<section class="cmt-inline" id="cmt-inline">
         <div class="dh"><div style="flex:1"><b>التعليقات</b><div class="hint">${l(s||"")}</div></div>
         <button class="btn btn-sm" data-act="close-drawer">× إغلاق</button></div>
         <div class="db" data-comments="${a}|${t}"></div>
@@ -317,7 +317,7 @@
           <button class="btn btn-primary btn-sm" type="submit" style="width:100%;margin-top:8px">إرسال التعليق</button>
           <div class="hint" style="margin-top:6px">التعليق بيتسجل باسمك ووقته، ومحدش يقدر يمسحه غيرك (أو الإدارة).</div>
         </form></div>
-      </section>`}function lt(){const a=b.drawer;if(!a||document.getElementById("cmt-inline"))return;const t=a.block||"general",s=nt(a.lessonId,t,a.label);let e=null;try{const i=document.querySelectorAll('[data-act="open-comments"]');for(const d of i)if((d.dataset.block||"general")===t&&(e=d.closest(".block, .icard, .card, .pill-row"),e))break}catch{}if(e)e.insertAdjacentHTML("afterend",s);else{const i=document.getElementById("view");i&&i.insertAdjacentHTML("afterbegin",s)}try{C()}catch{}}function ot(a,t,s){return`<div class="card">
+      </section>`}function lt(){const a=p.drawer;if(!a||document.getElementById("cmt-inline"))return;const t=a.block||"general",s=dt(a.lessonId,t,a.label);let e=null;try{const i=document.querySelectorAll('[data-act="open-comments"]');for(const n of i)if((n.dataset.block||"general")===t&&(e=n.closest(".block, .icard, .card, .pill-row"),e))break}catch{}if(e)e.insertAdjacentHTML("afterend",s);else{const i=document.getElementById("view");i&&i.insertAdjacentHTML("afterbegin",s)}try{C()}catch{}}function ot(a,t,s){return`<div class="card">
       <div class="pill-row" style="justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)">
         <b style="font-size:13px">${l(s)}</b>
         <button class="b-btn" data-act="open-comments" data-lesson="${a}" data-block="${t}" data-label="${l(s)}">${h("plus",11)} تعليق</button>
@@ -330,8 +330,8 @@
       </div>
       <div class="grid g3" style="margin-bottom:16px">
         <div class="kpi"><b>${s.length}</b><span>مادة</span></div>
-        <div class="kpi"><b>${s.reduce((i,d)=>i+d.lessons_count,0)}</b><span>درس</span></div>
-        <div class="kpi"><b>${s.reduce((i,d)=>i+d.comments_count,0)}</b><span>تعليق من الطلبة</span></div>
+        <div class="kpi"><b>${s.reduce((i,n)=>i+n.lessons_count,0)}</b><span>درس</span></div>
+        <div class="kpi"><b>${s.reduce((i,n)=>i+n.comments_count,0)}</b><span>تعليق من الطلبة</span></div>
       </div>
       <div class="grid g2">
         ${s.map(i=>`<div class="card pad">
@@ -368,7 +368,7 @@
         <h3 style="margin-bottom:10px">طلباتي</h3>
         ${e.length?e.map(i=>`<div style="display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0">
           <div style="flex:1"><b>${l(i.title)}</b><div class="hint">${l(i.filename)} · ${w(i.created_at)}</div></div>
-          <span class="chip ${S(i.status)}">${M(i.status)}</span>
+          <span class="chip ${I(i.status)}">${S(i.status)}</span>
           ${i.subject_id?`<a class="btn btn-sm" href="#/subject/${i.subject_id}">افتح المادة</a>`:""}
         </div>`).join(""):'<div class="empty">مفيش طلبات لسه.</div>'}
       </div>
@@ -383,7 +383,7 @@
           </div>
           <button class="btn btn-primary" type="submit">إنشاء المادة (مسودة)</button>
         </form>
-      </div>`}async function ct(a){const t=await DB.catalog.subject(a);if(!t.can_manage)throw new Error("المادة دي مش بتاعتك — مينفعش تعدل فيها.");const s=t.units.reduce((c,n)=>c+n.lessons.length,0),e=t.units.reduce((c,n)=>c.concat(n.lessons.map(u=>u.id)),[]),i=[];for(const c of e.slice(0,6))(await DB.comments.list(c,null)).forEach(u=>i.push(u));i.sort((c,n)=>new Date(n.created_at)-new Date(c.created_at)),i.splice(8);const d=await DB.moderation.list(t.id),r=await DB.codes.list(t.id),o=DB.auth.current().role==="admin"?await DB.admin.users():[],p=o.length?o:[{id:"u-student",name:"سارة محمد",role:"student"},{id:"u-student2",name:"يوسف علي",role:"student"}],f={};i.forEach(c=>{c.author_role==="student"&&(f[c.user_id]=!0)});const g=p.filter(c=>c.role==="student").sort((c,n)=>(f[n.id]?1:0)-(f[c.id]?1:0));return`
+      </div>`}async function ct(a){const t=await DB.catalog.subject(a);if(!t.can_manage)throw new Error("المادة دي مش بتاعتك — مينفعش تعدل فيها.");const s=t.units.reduce((c,d)=>c+d.lessons.length,0),e=t.units.reduce((c,d)=>c.concat(d.lessons.map(u=>u.id)),[]),i=[];for(const c of e.slice(0,6))(await DB.comments.list(c,null)).forEach(u=>i.push(u));i.sort((c,d)=>new Date(d.created_at)-new Date(c.created_at)),i.splice(8);const n=await DB.moderation.list(t.id),r=await DB.codes.list(t.id),o=DB.auth.current().role==="admin"?await DB.admin.users():[],b=o.length?o:[{id:"u-student",name:"سارة محمد",role:"student"},{id:"u-student2",name:"يوسف علي",role:"student"}],f={};i.forEach(c=>{c.author_role==="student"&&(f[c.user_id]=!0)});const g=b.filter(c=>c.role==="student").sort((c,d)=>(f[d.id]?1:0)-(f[c.id]?1:0));return`
       <div class="page-head">
         <div><div class="eyebrow"><a href="#/teacher">لوحة المعلم</a> · إدارة المادة</div>
         <h1 class="h1">${l(t.title)}</h1>
@@ -400,14 +400,14 @@
           ${t.units.map(c=>`<div class="unit">
             <div class="unit-head"><div class="unit-num">${c.n}</div>
               <div style="flex:1"><h4>${l(c.title)}</h4><div class="u-meta">${l(c.pages||"")} · ${c.lessons.length} دروس</div></div></div>
-            <div class="unit-body">${c.lessons.map(n=>`<div class="lrow">
-              <span class="code">${l(n.code)}</span>
-              <div class="t">${l(n.title)}<div class="pg">${l(n.pages||"")} · ${(n.content.blocks||[]).length} فقرة · ${(n.content.cards||[]).length} كارت · ${(n.practice||[]).length} سؤال</div></div>
-              <button class="b-btn" data-act="toggle-access" data-id="${n.id}" data-access="${n.access==="free"?"paid":"free"}" title="اضغط لتغيير النوع">${n.access==="free"?"مجاني":"مدفوع"}</button>
-              <select data-act="tpl" data-id="${n.id}" style="font-size:11px;border-radius:8px;padding:4px 6px">
-                ${DIAGRAMS.TYPES.map(u=>`<option value="${u.k}" ${(n.template||"radial")===u.k?"selected":""}>${u.short}</option>`).join("")}
+            <div class="unit-body">${c.lessons.map(d=>`<div class="lrow">
+              <span class="code">${l(d.code)}</span>
+              <div class="t">${l(d.title)}<div class="pg">${l(d.pages||"")} · ${(d.content.blocks||[]).length} فقرة · ${(d.content.cards||[]).length} كارت · ${(d.practice||[]).length} سؤال</div></div>
+              <button class="b-btn" data-act="toggle-access" data-id="${d.id}" data-access="${d.access==="free"?"paid":"free"}" title="اضغط لتغيير النوع">${d.access==="free"?"مجاني":"مدفوع"}</button>
+              <select data-act="tpl" data-id="${d.id}" style="font-size:11px;border-radius:8px;padding:4px 6px">
+                ${DIAGRAMS.TYPES.map(u=>`<option value="${u.k}" ${(d.template||"radial")===u.k?"selected":""}>${u.short}</option>`).join("")}
               </select>
-              <span class="chip ${n.status==="published"?"green":"gray"}" style="font-size:10px">${n.status==="published"?"منشور":"مسودة"}</span>
+              <span class="chip ${d.status==="published"?"green":"gray"}" style="font-size:10px">${d.status==="published"?"منشور":"مسودة"}</span>
             </div>`).join("")||'<div class="empty">مفيش دروس في الوحدة دي.</div>'}</div>
           </div>`).join("")||'<div class="card pad empty">مفيش وحدات. ابدأ بإضافة وحدة.</div>'}
           <div class="card pad" style="margin-top:12px">
@@ -438,8 +438,8 @@
                 </div></div>`).join(""):'<div class="empty">مفيش تعليقات على المادة دي.</div>'}
             </div>
             <div class="sep"></div>
-            <b style="font-size:13px">المحظورون (${d.length})</b>
-            ${d.length?d.map(c=>`<div style="display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:7px 0">
+            <b style="font-size:13px">المحظورون (${n.length})</b>
+            ${n.length?n.map(c=>`<div style="display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:7px 0">
               <div style="flex:1"><b style="font-size:12.5px">${l(c.student)}</b><div class="hint">${l(c.reason)} · ${w(c.created_at)}</div></div>
               <button class="b-btn" data-act="unban" data-id="${c.id}">فك الحظر</button>
             </div>`).join(""):'<div class="hint" style="margin:6px 0">مفيش طلبة محظورين.</div>'}
@@ -465,7 +465,7 @@
             <div class="small-note" style="margin-top:10px">التنسيق المطلوب: <b>الوحدة 1:</b> ثم <b>الدرس 1.1:</b> ثم فقرات، و«تعريف:» و«ملاحظة:» و«- » للنقاط، و«س: / ج:» للكروت، و«كويز:» للأسئلة.</div>
           </div>
           ${bt(t,r)}
-          ${b.preview?ut():""}
+          ${p.preview?ut():""}
         </div>
       </div>`}function pt(a){const t=a.max_uses||1,s=(a.used_count||0)>=t,e=a.expires_at&&new Date(a.expires_at).getTime()<Date.now();return s?["خلص","red"]:e?["منتهي","amber"]:["شغال","green"]}function bt(a,t){return`<div class="card pad" id="codes" style="margin-top:14px;border-color:var(--brand-100)">
       <div class="pill-row" style="justify-content:space-between">
@@ -493,7 +493,7 @@
             <td><span class="chip ${e[1]}">${e[0]}</span></td>
             <td><button class="b-btn" data-act="copy-code" data-code="${l(s.code)}">نسخ</button></td>
           </tr>`}).join("")}</tbody></table></div>`:'<div class="empty">مفيش أكواد لسه — اعمل أول كود من الفورم فوق.</div>'}
-    </div>`}function ut(){const a=b.preview,t=a.units[0]||{lessons:[]},s=t.lessons[0]||{blocks:[]};return`<div class="card pad" style="margin-top:12px;border-color:var(--brand-100)">
+    </div>`}function ut(){const a=p.preview,t=a.units[0]||{lessons:[]},s=t.lessons[0]||{blocks:[]};return`<div class="card pad" style="margin-top:12px;border-color:var(--brand-100)">
       <div class="pill-row" style="justify-content:space-between"><b>معاينة قبل الحفظ</b><span class="chip green">${a.stats.units} وحدة · ${a.stats.lessons} درس</span></div>
       ${a.warnings.length?`<div class="warnbox" style="margin-top:8px">${a.warnings.map(l).join("<br>")}</div>`:'<div class="okbox" style="margin-top:8px">الملف اتفهم كامل، مفيش تحذيرات.</div>'}
       <div class="imp-preview" style="margin-top:10px">
@@ -506,7 +506,7 @@
       <form data-form="import-save" style="margin-top:10px">
         <button class="btn btn-primary btn-sm" type="submit">حفظ ${a.stats.lessons} درس في المادة</button>
       </form>
-    </div>`}function vt(){const a=b.preview,t=a.units.reduce((s,e)=>s+e.lessons.length,0);return`<div class="imp-preview" style="margin-top:12px">
+    </div>`}function vt(){const a=p.preview,t=a.units.reduce((s,e)=>s+e.lessons.length,0);return`<div class="imp-preview" style="margin-top:12px">
       <div class="pill-row" style="justify-content:space-between">
         <b>${l(a.title)}</b><span class="chip green">${a.units.length} وحدة · ${t} درس</span>
       </div>
@@ -516,7 +516,7 @@
         <button class="btn btn-primary btn-sm" type="submit">إنشاء المادة كمسودة (${t} درس)</button>
         <span class="hint" style="margin-inline-start:8px">بعد الإنشاء تفتح صفحة المادة وتراجعها وتنشرها.</span>
       </form>
-    </div>`}async function mt(){const a=DB.auth.current();if(a.role!=="admin")throw new Error("لوحة المالك للإدارة بس.");const t=await DB.admin.stats(),s=await DB.catalog.subjects(),e=await DB.admin.codes(),i=await DB.uploads.list(),d=await DB.admin.audit(60),r=await DB.admin.users(),o=await DB.moderation.queue(),p=b.ownerTab||"overview",g=`<div class="tabs">${[["overview","نظرة عامة"],["subjects","المواد"],["users","المستخدمون"],["comments","التعليقات والمراجعة"],["codes","أكواد التفعيل"],["requests","طلبات المعلمين"],["audit","سجل التدقيق"]].map(([n,u])=>`<button class="tab ${p===n?"active":""}" data-act="owner-tab" data-tab="${n}">${u}${n==="comments"&&o.hidden.length?" · "+o.hidden.length:""}${n==="requests"&&i.filter($=>$.status!=="published").length?" · "+i.filter($=>$.status!=="published").length:""}</button>`).join("")}</div>`;let c="";return p==="overview"?c=`
+    </div>`}async function mt(){const a=DB.auth.current();if(a.role!=="admin")throw new Error("لوحة المالك للإدارة بس.");const t=await DB.admin.stats(),s=await DB.catalog.subjects(),e=await DB.admin.codes(),i=await DB.uploads.list(),n=await DB.admin.audit(60),r=await DB.admin.users(),o=await DB.moderation.queue(),b=p.ownerTab||"overview",g=`<div class="tabs">${[["overview","نظرة عامة"],["subjects","المواد"],["users","المستخدمون"],["comments","التعليقات والمراجعة"],["codes","أكواد التفعيل"],["requests","طلبات المعلمين"],["audit","سجل التدقيق"]].map(([d,u])=>`<button class="tab ${b===d?"active":""}" data-act="owner-tab" data-tab="${d}">${u}${d==="comments"&&o.hidden.length?" · "+o.hidden.length:""}${d==="requests"&&i.filter($=>$.status!=="published").length?" · "+i.filter($=>$.status!=="published").length:""}</button>`).join("")}</div>`;let c="";return b==="overview"?c=`
         <div class="grid g3" style="margin-bottom:16px">
           <div class="kpi"><b>${t.students}</b><span>طالب</span></div>
           <div class="kpi"><b>${t.teachers}</b><span>معلم</span></div>
@@ -529,76 +529,76 @@
           <div class="card pad">
             <h3 style="margin-bottom:8px">محتاج نظرة</h3>
             <div style="display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0"><div style="flex:1">تعليقات مخفية</div><span class="chip ${o.hidden.length?"amber":"gray"}">${o.hidden.length}</span></div>
-            <div style="display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0"><div style="flex:1">طلبات معلمين مفتوحة</div><span class="chip ${i.filter(n=>n.status!=="published").length?"amber":"gray"}">${i.filter(n=>n.status!=="published").length}</span></div>
+            <div style="display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0"><div style="flex:1">طلبات معلمين مفتوحة</div><span class="chip ${i.filter(d=>d.status!=="published").length?"amber":"gray"}">${i.filter(d=>d.status!=="published").length}</span></div>
             <div style="display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0"><div style="flex:1">طلبة محظورين</div><span class="chip ${o.bans.length?"red":"gray"}">${o.bans.length}</span></div>
             <div style="display:flex;gap:8px;align-items:center;padding:8px 0"><div style="flex:1">محاولات مرفوضة</div><span class="chip ${t.denied?"red":"gray"}">${t.denied}</span></div>
           </div>
           <div class="card pad">
             <h3 style="margin-bottom:8px">آخر الحركات</h3>
-            ${d.slice(0,6).map(n=>`<div style="display:flex;gap:8px;border-bottom:1px solid var(--line);padding:6px 0;font-size:12px">
-              <span class="hint">${w(n.at)}</span><b>${l(n.actor_name)}</b><span style="flex:1">${l(n.action)}</span>
-              <span class="${n.result==="denied"?"result-denied":"result-ok"}">${n.result==="denied"?"مرفوض":"تم"}</span></div>`).join("")}
+            ${n.slice(0,6).map(d=>`<div style="display:flex;gap:8px;border-bottom:1px solid var(--line);padding:6px 0;font-size:12px">
+              <span class="hint">${w(d.at)}</span><b>${l(d.actor_name)}</b><span style="flex:1">${l(d.action)}</span>
+              <span class="${d.result==="denied"?"result-denied":"result-ok"}">${d.result==="denied"?"مرفوض":"تم"}</span></div>`).join("")}
           </div>
-        </div>`:p==="subjects"?c=`<div class="card pad">
+        </div>`:b==="subjects"?c=`<div class="card pad">
         <h3 style="margin-bottom:10px">المواد</h3>
         <div class="tbl-wrap"><table class="data">
           <thead><tr><th>المادة</th><th>المعلم</th><th>دروس</th><th>الحالة</th><th>إجراءات</th></tr></thead>
-          <tbody>${s.map(n=>`<tr>
-            <td><b>${l(n.title)}</b><div class="hint">${l(n.grade||"")}</div></td>
-            <td>${l(n.owner)}</td><td>${n.lessons_count}</td>
-            <td><span class="chip ${n.status==="published"?"green":"amber"}">${n.status==="published"?"منشورة":"مسودة"}</span></td>
+          <tbody>${s.map(d=>`<tr>
+            <td><b>${l(d.title)}</b><div class="hint">${l(d.grade||"")}</div></td>
+            <td>${l(d.owner)}</td><td>${d.lessons_count}</td>
+            <td><span class="chip ${d.status==="published"?"green":"amber"}">${d.status==="published"?"منشورة":"مسودة"}</span></td>
             <td class="pill-row">
-              <a class="b-btn" href="#/teacher/${n.id}">إدارة</a>
-              ${n.status==="published"?`<button class="b-btn" data-act="publish" data-id="${n.id}" data-status="draft">إلغاء النشر</button>`:`<button class="b-btn" data-act="publish" data-id="${n.id}" data-status="published">نشر</button>`}
-              <button class="b-btn" data-act="archive" data-id="${n.id}">أرشفة</button>
+              <a class="b-btn" href="#/teacher/${d.id}">إدارة</a>
+              ${d.status==="published"?`<button class="b-btn" data-act="publish" data-id="${d.id}" data-status="draft">إلغاء النشر</button>`:`<button class="b-btn" data-act="publish" data-id="${d.id}" data-status="published">نشر</button>`}
+              <button class="b-btn" data-act="archive" data-id="${d.id}">أرشفة</button>
             </td></tr>`).join("")}</tbody>
         </table></div>
         <div class="hint" style="margin-top:8px">مفيش زرار "حذف" في المنصة كلها — أرشفة بس، والبيانات تفضل في السجل.</div>
-      </div>`:p==="users"?c=`<div class="card pad">
+      </div>`:b==="users"?c=`<div class="card pad">
         <h3 style="margin-bottom:10px">المستخدمون (${r.length})</h3>
         <div class="tbl-wrap"><table class="data">
           <thead><tr><th>الاسم</th><th>النوع</th><th>الدخول</th><th>تعليقات</th><th>اشتراك</th><th>حظر</th><th>الحالة</th><th></th></tr></thead>
-          <tbody>${r.map(n=>`<tr>
-            <td><b>${l(n.name)}</b></td>
-            <td><span class="chip ${B(n.role)}">${k(n.role)}</span></td>
-            <td class="hint" dir="ltr">${l(n.email||n.phone||"")}</td>
-            <td>${n.comments}</td><td>${n.subs}</td><td>${n.bans}</td>
-            <td><span class="chip ${n.status==="active"?"green":"red"}">${n.status==="active"?"نشط":"موقوف"}</span></td>
-            <td>${n.id===a.id?"":`<button class="b-btn" data-act="suspend-user" data-id="${n.id}" data-status="${n.status==="active"?"suspended":"active"}">${n.status==="active"?"إيقاف":"تنشيط"}</button>`}</td>
+          <tbody>${r.map(d=>`<tr>
+            <td><b>${l(d.name)}</b></td>
+            <td><span class="chip ${B(d.role)}">${k(d.role)}</span></td>
+            <td class="hint" dir="ltr">${l(d.email||d.phone||"")}</td>
+            <td>${d.comments}</td><td>${d.subs}</td><td>${d.bans}</td>
+            <td><span class="chip ${d.status==="active"?"green":"red"}">${d.status==="active"?"نشط":"موقوف"}</span></td>
+            <td>${d.id===a.id?"":`<button class="b-btn" data-act="suspend-user" data-id="${d.id}" data-status="${d.status==="active"?"suspended":"active"}">${d.status==="active"?"إيقاف":"تنشيط"}</button>`}</td>
           </tr>`).join("")}</tbody>
         </table></div>
-      </div>`:p==="comments"?c=`<div class="grid g2">
+      </div>`:b==="comments"?c=`<div class="grid g2">
         <div class="card pad">
           <h3 style="margin-bottom:8px">مخفي — محتاج مراجعة (${o.hidden.length})</h3>
-          ${o.hidden.length?o.hidden.map(n=>`<div class="cmt deleted">
-            <div class="ch"><b>${l(n.author)}</b><span class="when">${w(n.created_at)}</span></div>
-            <p>${y(n.body)}</p>
-            <div class="acts"><span class="anchor">${l(n.code||"")} · ${l(n.lesson||"")}</span>
-            <span class="hint">أخفاه ${l(n.by_name)}</span>
-            <button class="b-btn" data-act="unhide-comment" data-id="${n.id}">إرجاع</button></div>
+          ${o.hidden.length?o.hidden.map(d=>`<div class="cmt deleted">
+            <div class="ch"><b>${l(d.author)}</b><span class="when">${w(d.created_at)}</span></div>
+            <p>${y(d.body)}</p>
+            <div class="acts"><span class="anchor">${l(d.code||"")} · ${l(d.lesson||"")}</span>
+            <span class="hint">أخفاه ${l(d.by_name)}</span>
+            <button class="b-btn" data-act="unhide-comment" data-id="${d.id}">إرجاع</button></div>
           </div>`).join(""):'<div class="empty">مفيش تعليقات مخفية.</div>'}
         </div>
         <div class="card pad">
           <h3 style="margin-bottom:8px">آخر التعليقات الظاهرة</h3>
-          ${o.latest.map(n=>`<div class="cmt">
-            <div class="ch"><b>${l(n.author)}</b><span class="when">${w(n.created_at)}</span></div>
-            <p>${y(n.body)}</p>
-            <div class="acts"><span class="anchor">${l(n.code||"")} · ${l(n.lesson||"")}</span>
-            <button class="b-btn" data-act="hide-comment" data-id="${n.id}">إخفاء</button></div>
+          ${o.latest.map(d=>`<div class="cmt">
+            <div class="ch"><b>${l(d.author)}</b><span class="when">${w(d.created_at)}</span></div>
+            <p>${y(d.body)}</p>
+            <div class="acts"><span class="anchor">${l(d.code||"")} · ${l(d.lesson||"")}</span>
+            <button class="b-btn" data-act="hide-comment" data-id="${d.id}">إخفاء</button></div>
           </div>`).join("")||'<div class="empty">مفيش تعليقات.</div>'}
         </div>
       </div>
       <div class="card pad" style="margin-top:14px">
         <h3 style="margin-bottom:8px">طلبة محظورين (${o.bans.length})</h3>
         ${o.bans.length?`<div class="tbl-wrap"><table class="data"><thead><tr><th>الطالب</th><th>المادة</th><th>السبب</th><th>مين</th><th></th></tr></thead>
-          <tbody>${o.bans.map(n=>`<tr><td><b>${l(n.student)}</b></td><td>${l(n.subject||"")}</td><td>${l(n.reason)}</td><td class="hint">${l(n.by_name)} · ${w(n.created_at)}</td>
-          <td><button class="b-btn" data-act="unban" data-id="${n.id}">فك الحظر</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">مفيش حظر نشط.</div>'}
-      </div>`:p==="codes"?c=`<div class="grid g2">
+          <tbody>${o.bans.map(d=>`<tr><td><b>${l(d.student)}</b></td><td>${l(d.subject||"")}</td><td>${l(d.reason)}</td><td class="hint">${l(d.by_name)} · ${w(d.created_at)}</td>
+          <td><button class="b-btn" data-act="unban" data-id="${d.id}">فك الحظر</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">مفيش حظر نشط.</div>'}
+      </div>`:b==="codes"?c=`<div class="grid g2">
         <div class="card pad">
           <h3 style="margin-bottom:10px">توليد أكواد</h3>
           <form data-form="codes">
             <div class="grid g2">
-              <div class="field"><label>المادة</label><select name="subject">${s.map(n=>`<option value="${n.id}">${l(n.title)}</option>`).join("")}</select></div>
+              <div class="field"><label>المادة</label><select name="subject">${s.map(d=>`<option value="${d.id}">${l(d.title)}</option>`).join("")}</select></div>
               <div class="field"><label>عدد الأيام</label><input name="days" type="number" value="30" min="1"></div>
               <div class="field"><label>عدد الأكواد</label><input name="count" type="number" value="3" min="1" max="50"></div>
               <div class="field"><label>مرات الاستخدام لكل كود</label><input name="maxUses" type="number" value="1" min="1" max="100"></div>
@@ -608,26 +608,26 @@
         </div>
         <div class="card pad">
           <h3 style="margin-bottom:10px">الأكواد (${e.length})</h3>
-          <div style="max-height:420px;overflow:auto">${e.map(n=>`<div style="display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:7px 0">
-            <b class="mono" style="font-size:12px">${l(n.code)}</b>
-            <span class="hint">${n.days} يوم · ${n.used_by.length}/${n.max_uses}</span>
-            <span class="chip ${n.used_by.length>=n.max_uses?"red":"green"}" style="margin-inline-start:auto;font-size:10px">${n.used_by.length>=n.max_uses?"مستنفد":"متاح"}</span>
+          <div style="max-height:420px;overflow:auto">${e.map(d=>`<div style="display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:7px 0">
+            <b class="mono" style="font-size:12px">${l(d.code)}</b>
+            <span class="hint">${d.days} يوم · ${d.used_by.length}/${d.max_uses}</span>
+            <span class="chip ${d.used_by.length>=d.max_uses?"red":"green"}" style="margin-inline-start:auto;font-size:10px">${d.used_by.length>=d.max_uses?"مستنفد":"متاح"}</span>
           </div>`).join("")||'<div class="empty">مفيش أكواد.</div>'}</div>
         </div>
-      </div>`:p==="requests"?c=`<div class="card pad">
+      </div>`:b==="requests"?c=`<div class="card pad">
         <h3 style="margin-bottom:10px">طلبات المعلمين</h3>
         ${i.length?`<div class="tbl-wrap"><table class="data">
           <thead><tr><th>المادة</th><th>المعلم</th><th>الملف</th><th>الحالة</th><th>إجراءات</th></tr></thead>
-          <tbody>${i.map(n=>`<tr>
-            <td><b>${l(n.title)}</b><div class="hint">${l(n.grade||"")} ${l(n.term||"")}</div></td>
-            <td>${l(n.teacher)}</td>
-            <td class="hint">${l(n.filename)}<div>${w(n.created_at)}</div></td>
-            <td><span class="chip ${S(n.status)}">${M(n.status)}</span></td>
+          <tbody>${i.map(d=>`<tr>
+            <td><b>${l(d.title)}</b><div class="hint">${l(d.grade||"")} ${l(d.term||"")}</div></td>
+            <td>${l(d.teacher)}</td>
+            <td class="hint">${l(d.filename)}<div>${w(d.created_at)}</div></td>
+            <td><span class="chip ${I(d.status)}">${S(d.status)}</span></td>
             <td class="pill-row">
-              ${n.status==="submitted"?`<button class="b-btn" data-act="upload-review" data-id="${n.id}">بدء المراجعة</button>`:""}
-              ${n.status!=="published"?`<button class="b-btn" data-act="upload-publish" data-id="${n.id}">حوّل وانشر</button>`:""}
-              ${n.status!=="published"&&n.status!=="rejected"?`<button class="b-btn" data-act="upload-reject" data-id="${n.id}">رفض</button>`:""}
-              ${n.subject_id?`<a class="b-btn" href="#/subject/${n.subject_id}">المادة</a>`:""}
+              ${d.status==="submitted"?`<button class="b-btn" data-act="upload-review" data-id="${d.id}">بدء المراجعة</button>`:""}
+              ${d.status!=="published"?`<button class="b-btn" data-act="upload-publish" data-id="${d.id}">حوّل وانشر</button>`:""}
+              ${d.status!=="published"&&d.status!=="rejected"?`<button class="b-btn" data-act="upload-reject" data-id="${d.id}">رفض</button>`:""}
+              ${d.subject_id?`<a class="b-btn" href="#/subject/${d.subject_id}">المادة</a>`:""}
             </td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">مفيش طلبات.</div>'}
       </div>
       <div class="card pad" style="margin-top:14px">
@@ -645,20 +645,20 @@
           </div>
           <button class="btn btn-primary btn-sm" type="submit">حوّل وعاين</button>
         </form>
-        ${b.preview&&b.preview.title?vt():""}
+        ${p.preview&&p.preview.title?vt():""}
       </div>`:c=`<div class="card pad">
-        <h3 style="margin-bottom:10px">سجل التدقيق (${d.length})</h3>
+        <h3 style="margin-bottom:10px">سجل التدقيق (${n.length})</h3>
         <div class="tbl-wrap" style="max-height:600px"><table class="data">
           <thead><tr><th>الوقت</th><th>مين</th><th>العملية</th><th>التفاصيل</th><th>النتيجة</th></tr></thead>
-          <tbody>${d.map(n=>`<tr>
-            <td class="hint">${w(n.at)}</td><td>${l(n.actor_name)}</td>
-            <td class="mono" style="font-size:11.5px">${l(n.action)}</td>
-            <td class="hint">${l(n.detail||"")}</td>
-            <td class="${n.result==="denied"?"result-denied":"result-ok"}">${n.result==="denied"?"مرفوض":"تم"}</td>
+          <tbody>${n.map(d=>`<tr>
+            <td class="hint">${w(d.at)}</td><td>${l(d.actor_name)}</td>
+            <td class="mono" style="font-size:11.5px">${l(d.action)}</td>
+            <td class="hint">${l(d.detail||"")}</td>
+            <td class="${d.result==="denied"?"result-denied":"result-ok"}">${d.result==="denied"?"مرفوض":"تم"}</td>
           </tr>`).join("")}</tbody>
         </table></div>
         <div class="hint" style="margin-top:8px">السجل append-only: محدش يقدر يعدله أو يمسح منه — حتى الإدارة.</div>
       </div>`,`
       <div class="page-head"><div><div class="eyebrow">لوحة المالك</div><h1 class="h1">كل حاجة في مكان واحد</h1>
       <div class="sub">المواد، المستخدمون، التعليقات والمراجعة، الأكواد، طلبات المعلمين، والسجل.</div></div></div>
-      ${g}${c}`}window.__boot=async()=>{await DB.ready(),__LOC.hash||(__LOC.hash=DB.auth.current()?"#/home":"#/login"),await m()}})();
+      ${g}${c}`}window.__boot=async()=>{await DB.ready(),__LOC.hash||(__LOC.hash=DB.auth.current()?"#/home":"#/welcome"),await m()}})();

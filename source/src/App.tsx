@@ -8,6 +8,7 @@ const LOADERS = [
     () => import('./app/practice_gen.js'),
     () => import('./app/extra.js'),
     () => import('./app/sb.js'),
+    () => import('./app/landing.js'),
     () => import('./app/import.js'),
     () => import('./app/diagrams.js'),
     () => import('./app/nb.js'),
