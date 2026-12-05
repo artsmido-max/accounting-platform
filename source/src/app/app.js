@@ -877,12 +877,13 @@
     </div>`;
   }
 
-  var LOCAL_VIDEOS = { '1.1': ['ماهية المحاسبة والمبادئ والأسس','6:15'], '1.2': ['المعادلة المحاسبية وهيكل المركز المالي','5:08'], '1.3': ['قاعدة القيد المزدوج وقواعد التسجيل','5:17'], '1.4': ['ميزان المراجعة واكتشاف الأخطاء','5:30'], '1.5': ['من ميزان المراجعة إلى الحسابات الختامية','5:35'], '1.6': ['طريقة الإجابة التحليلية: الحكم - التفسير - الدليل','6:25'], '1.7': ['سؤال JRE للوحدة الأولى وتطبيق تحليل المعاملات','6:39'], '1.8': ['ورقة عمل: ميزان مراجعة منشأة سلمى','6:49'] };
+  var LOCAL_VIDEOS = { '1.1': ['ماهية المحاسبة والمبادئ والأسس','6:15'], '1.2': ['المعادلة المحاسبية وهيكل المركز المالي','5:08'], '1.3': ['قاعدة القيد المزدوج وقواعد التسجيل','5:17'], '1.4': ['ميزان المراجعة واكتشاف الأخطاء','5:30'], '1.5': ['من ميزان المراجعة إلى الحسابات الختامية','5:35'], '1.6': ['طريقة الإجابة التحليلية: الحكم - التفسير - الدليل','6:25'], '1.7': ['سؤال JRE للوحدة الأولى وتطبيق تحليل المعاملات','6:39'], '1.8': ['ورقة عمل: ميزان مراجعة منشأة سلمى','6:49'], '2.1': ['قاعدة القيد المزدوج وتحليل المعاملة','6:12'], '2.2': ['منطق المدين والدائن وتصنيف الحسابات','5:55'], '2.3': ['حسابات الأستاذ وترحيل المعاملات','5:48'], '2.4': ['ميزان المراجعة وأخطاؤه','5:51'], '2.5': ['سؤال JRE للوحدة الثانية وحالة شركة النور','5:56'] };
+  var POSTERS = { '2.1':1,'2.2':1,'2.3':1,'2.4':1,'2.5':1 };
   function localVideoHtml(l) {
     var v = LOCAL_VIDEOS[String(l.code)];
     if (!v) return '';
     var src = './videos/lesson-' + String(l.code).replace('.', '-') + '.mp4';
-    return '<div class="video" style="margin-bottom:12px"><video controls preload="metadata" playsinline style="width:100%;border-radius:12px;background:#000;display:block" src="' + src + '" data-local-video="' + esc(String(l.code)) + '"></video><div class="cap"><b>' + esc(v[0]) + '</b><span>' + v[1] + '</span></div></div>';
+    return '<div class="video" style="margin-bottom:12px"><video controls preload="metadata" playsinline style="width:100%;border-radius:12px;background:#000;display:block"' + (POSTERS[String(l.code)] ? ' poster="./videos/lesson-' + String(l.code).replace('.', '-') + '.jpg"' : '') + ' data-local-video="' + esc(String(l.code)) + '"></video><div class="cap"><b>' + esc(v[0]) + '</b><span>' + v[1] + '</span></div></div>';
   }
   function videoHtml(l) {
     const vids = l.media || [];
@@ -945,7 +946,28 @@
     if (ref === 'cards') return 'فلاش كاردز';
     return ref;
   }
+  function hydrateVideos() {
+    document.querySelectorAll('video[data-local-video]').forEach(function (v) {
+      if (v.__h) return; v.__h = 1;
+      var code = v.getAttribute('data-local-video'), tries = 0;
+      function setMsg(t) { var c = v.parentNode && v.parentNode.querySelector('.cap span'); if (c) c.textContent = t; }
+      async function load(resume) {
+        try {
+          if (!DB.lessonVideos) throw new Error('no media');
+          var url = await DB.lessonVideos.videoUrl(code);
+          v.src = url;
+          if (resume) v.addEventListener('loadedmetadata', function () { try { v.currentTime = resume.t; if (resume.play) v.play(); } catch (e) {} }, { once: true });
+        } catch (e) { setMsg('مش متاح لحسابك'); }
+      }
+      var lastT = 0, wasPlaying = false;
+      v.addEventListener('timeupdate', function () { if (v.currentTime > 0) lastT = v.currentTime; wasPlaying = !v.paused; });
+      v.addEventListener('loadeddata', function () { tries = 0; });
+      v.addEventListener('error', function () { if (tries++ < 3) load({ t: lastT, play: wasPlaying }); else setMsg('تعذر تشغيل الفيديو، حدّث الصفحة'); });
+      load();
+    });
+  }
   async function hydrate() {
+    hydrateVideos();
     const nodes = Array.from(document.querySelectorAll('[data-comments]'));
     for (const n of nodes) {
       const [lid, block] = n.dataset.comments.split('|');

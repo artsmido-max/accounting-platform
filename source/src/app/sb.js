@@ -243,6 +243,17 @@
     },
     reset() { clearSession(); },
 
+    lessonVideos: {
+      /* رابط فيديو موقّت (ساعتين). السيرفر بيتحقق من الاشتراك قبل ما يطلّعه. */
+      async videoUrl(code) {
+        var name = 'lesson-' + String(code).replace('.', '-') + '.mp4';
+        var res = await fetch(CFG.url + '/storage/v1/object/sign/lesson-videos/' + name, { method: 'POST', headers: headers(), body: JSON.stringify({ expiresIn: 7200 }) });
+        var data = null; try { data = await res.json(); } catch (e) {}
+        if (!res.ok || !data || !data.signedURL) throw fail('VIDEO_LOCKED', 'الفيديو ده مش متاح لحسابك.');
+        return CFG.url + '/storage/v1' + data.signedURL;
+      }
+    },
+
     auth: {
       current() { return S.profile; },
       async signIn(identifier, password) {
